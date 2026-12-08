@@ -70,6 +70,14 @@
       --muted-foreground: #64748b;
       --border: #e2e8f0;
       --input: #e2e8f0;
+      --card-bg: linear-gradient(145deg, #ffffff, #f1f5f9);
+      --card-border: rgba(14, 165, 233, 0.22);
+      --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --modal-bg: linear-gradient(145deg, #ffffff, #f8fafc);
+      --modal-overlay: rgba(15, 23, 42, 0.55);
+      --feature-text: #334155;
+      --btn-sec-bg: rgba(15, 23, 42, 0.04);
+      --btn-sec-border: rgba(15, 23, 42, 0.14);
     }
 
     html.dark {
@@ -80,6 +88,14 @@
       --muted-foreground: #94a3b8;
       --border: rgba(56, 189, 248, 0.16);
       --input: #1e293b;
+      --card-bg: linear-gradient(145deg, #111927, rgba(15, 23, 42, 0.82));
+      --card-border: rgba(56, 189, 248, 0.25);
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+      --modal-bg: linear-gradient(145deg, rgba(15, 23, 42, 0.97), rgba(30, 41, 59, 0.98));
+      --modal-overlay: rgba(3, 7, 18, 0.85);
+      --feature-text: #cbd5e1;
+      --btn-sec-bg: rgba(255, 255, 255, 0.06);
+      --btn-sec-border: rgba(255, 255, 255, 0.16);
     }
 
     * {
@@ -744,12 +760,13 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 220px;
+      height: 100%;
       border-radius: 18px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      background: linear-gradient(145deg, hsl(var(--primary-foreground)), rgba(15, 23, 42, 0.75));
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
       padding: 20px;
       transition: all 0.3s ease;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      box-shadow: var(--card-shadow);
     }
     .apk-card:hover,
     .tool-card:hover {
@@ -902,10 +919,10 @@
 
     /* Secondary Frosted Glass (Nút Tính Năng / Chi Tiết) */
     .glass-btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--btn-sec-bg);
+      border: 1px solid var(--btn-sec-border);
       color: var(--foreground) !important;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(14px);
     }
     .glass-btn-secondary:hover {
@@ -972,7 +989,7 @@
       width: 100vw !important;
       height: 100vh !important;
       z-index: 999999 !important;
-      background: rgba(3, 7, 18, 0.85) !important;
+      background: var(--modal-overlay) !important;
       backdrop-filter: blur(18px) !important;
       -webkit-backdrop-filter: blur(18px) !important;
       display: none !important;
@@ -989,15 +1006,15 @@
       pointer-events: auto !important;
     }
     .feature-modal-box {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.98)) !important;
-      border: 1px solid rgba(56, 189, 248, 0.35) !important;
+      background: var(--modal-bg) !important;
+      border: 1px solid var(--card-border) !important;
       border-radius: 24px !important;
       max-width: 540px !important;
       width: 100% !important;
       max-height: 88vh !important;
       overflow-y: auto !important;
       padding: 24px !important;
-      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.95), 0 0 35px rgba(56, 189, 248, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.45), 0 0 35px rgba(56, 189, 248, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
       transform: scale(0.92) translateY(14px);
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
@@ -1020,7 +1037,7 @@
       gap: 7px;
       margin: 12px 0 16px 0;
       font-size: 0.81rem;
-      color: #cbd5e1;
+      color: var(--feature-text);
       line-height: 1.45;
     }
     .card-feature-item {
@@ -1788,14 +1805,14 @@
             </div>
 
             <!-- Hint box liên hệ tư vấn tool -->
-            <div class="rounded-2xl border border-sky-500/30 bg-gradient-to-r from-sky-950/40 via-indigo-950/30 to-purple-950/40 p-4 flex items-center justify-between flex-wrap gap-3 text-xs text-muted-foreground shadow-lg backdrop-blur-md">
+            <div class="rounded-2xl border border-sky-500/30 bg-primary-foreground/80 p-4 flex items-center justify-between flex-wrap gap-3 text-xs text-muted-foreground shadow-lg backdrop-blur-md">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl flex-shrink-0 border border-sky-500/30">
                   <i class="ri-customer-service-2-fill"></i>
                 </div>
                 <div>
-                  <div class="font-bold text-slate-200 text-sm">Cần tư vấn setup tool, mua key sỉ hoặc hỗ trợ cài đặt?</div>
-                  <div class="text-slate-400 text-xs">Admin hỗ trợ trực tiếp 24/7 qua Ultraview / Zalo / Telegram</div>
+                  <div class="font-bold text-foreground text-sm">Cần tư vấn setup tool, mua key sỉ hoặc hỗ trợ cài đặt?</div>
+                  <div class="text-muted-foreground text-xs">Admin hỗ trợ trực tiếp 24/7 qua Ultraview / Zalo / Telegram</div>
                 </div>
               </div>
               <a href="https://zalo.me/0976976627" target="_blank" rel="noopener" class="glass-btn glass-btn-primary py-2 px-4 text-xs">
@@ -1906,366 +1923,6 @@
                 <span class="skill-tag">Giá Rẻ Nhất Thị Trường</span>
                 <span class="skill-tag">Hỗ Trợ Siêu Tốc</span>
               </div>
-            </div>
-          </div>
-        </section>
-      `,
-
-      info: `
-        <section class="animate flex flex-col gap-y-5 show">
-          <div class="flex items-center justify-between border-b border-border pb-3">
-            <h2 class="text-xl font-bold text-sky-400">Kênh Mạng Xã Hội &amp; Hỗ Trợ BR-34</h2>
-            <a href="#home" data-page="home" class="spa-link text-xs px-3 py-1.5 rounded-lg border border-border bg-primary-foreground hover:border-sky-400">← Quay lại</a>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- 1. Zalo Chính Chủ -->
-            <a class="profile-card" href="https://zalo.me/0976976627" target="_blank" rel="noopener">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo Official" class="brand-icon-img">
-              <div>
-                <h3>Zalo Admin Chính Chủ</h3>
-                <p>Hotline 0976.976.627 — Nhắn tin hỗ trợ kỹ thuật trực tiếp</p>
-              </div>
-            </a>
-            <!-- 2. Nhóm Zalo Share Tut -->
-            <a class="profile-card" href="https://zalo.me/g/xbjdfehhdqn51h01menl" target="_blank" rel="noopener">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo Group" class="brand-icon-img">
-              <div>
-                <h3>Nhóm Thông Báo Share Tut Zalo</h3>
-                <p>Cộng đồng Zalo giao lưu, cập nhật thông báo &amp; share trick MMO</p>
-              </div>
-            </a>
-            <!-- 3. Nhóm Telegram MMO -->
-            <a class="profile-card" href="https://t.me/+F40817E0maA0OTM1" target="_blank" rel="noopener">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram Official" class="brand-icon-img">
-              <div>
-                <h3>Nhóm Thông Báo Share Tut Tele</h3>
-                <p>Kênh Telegram cập nhật thông báo độc quyền, tool &amp; tài nguyên số</p>
-              </div>
-            </a>
-            <!-- 4. Facebook Chính Chủ -->
-            <a class="profile-card" href="https://www.facebook.com/profile.php?id=61590660586128" target="_blank" rel="noopener">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Facebook Official" class="brand-icon-img">
-              <div>
-                <h3>Facebook Chính Chủ</h3>
-                <p>fb.com/61590660586128 — Admin BR-34</p>
-              </div>
-            </a>
-          </div>
-        </section>
-      `,
-
-      donate: `
-        <section class="animate flex flex-col gap-y-5 show">
-          <div class="flex items-center justify-between border-b border-border pb-3">
-            <h2 class="text-xl font-bold text-sky-400">Hotline &amp; Hỗ Trợ Zalo Trực Tiếp 24/7</h2>
-            <a href="#home" data-page="home" class="spa-link text-xs px-3 py-1.5 rounded-lg border border-border bg-primary-foreground hover:border-sky-400">← Quay lại</a>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="profile-card cursor-pointer" data-ws-copy="0976976627" onclick="openQrPopup('Hotline Zalo 1: 0976.976.627', 'https://zalo.me/0976976627')">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo Official" class="brand-icon-img">
-              <div>
-                <h3>Hotline Zalo 1 (Chính Chủ): 0976.976.627</h3>
-                <p>Bấm để quét mã QR kết nối hoặc sao chép số Zalo chính</p>
-              </div>
-            </div>
-            <div class="profile-card cursor-pointer" data-ws-copy="0879792554" onclick="openQrPopup('Zalo Hỗ Trợ 2: 0879.792.554', 'https://zalo.me/0879792554')">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo Support" class="brand-icon-img">
-              <div>
-                <h3>Zalo Hỗ Trợ 2: 0879.792.554</h3>
-                <p>Hỗ trợ phụ 24/7 • Xử lý nạp tiền, bảo hành &amp; khiếu nại siêu tốc</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      `,
-
-      
-      apkmod: `
-        <section class="animate flex flex-col gap-y-5 show">
-          <div class="flex items-center justify-between border-b border-border pb-3">
-            <div>
-              <h2 class="text-xl font-bold text-sky-400 flex items-center gap-2">
-                <i class="ri-apps-2-fill"></i> Kho Ứng Dụng Mod &amp; Tool MMO Độc Quyền
-              </h2>
-              <p class="text-xs text-muted-foreground mt-1">Bấm vào từng card để xem bảng tính năng đặc biệt • Tải file APK trực tiếp không cần vượt</p>
-            </div>
-            <a href="#home" data-page="home" class="spa-link text-xs px-3 py-1.5 rounded-lg border border-border bg-primary-foreground hover:border-sky-400">← Trang chủ</a>
-          </div>
-
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <!-- Item 1: Locket Gold Mod -->
-              <div class="apk-card cursor-pointer" onclick="openFeatureModal('locket')">
-                <div>
-                  <div class="card-top-content">
-                    <img src="https://i.postimg.cc/mD3qPjG8/locket-gold-icon.png" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/4/46/Gold_Star_Solid.svg'" alt="Locket Gold" class="app-icon-img bg-amber-500/10 p-1 border border-amber-500/30">
-                    <div class="card-info">
-                      <div class="card-header-row">
-                        <h3 class="card-title-text">Locket Gold APK</h3>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 flex-shrink-0">MOD VIP</span>
-                      </div>
-                      <p class="card-desc-text">Full tính năng huy hiệu vàng, gửi ảnh/video HD không nén, mở khóa camera và icon độc quyền.</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-bottom-bar">
-                  <div class="card-meta-row">
-                    <span class="text-sky-400 font-medium flex items-center gap-1"><i class="ri-sparkling-fill"></i> Bấm xem tính năng VIP</span>
-                    <span class="text-emerald-400 font-semibold flex items-center gap-1"><i class="ri-download-cloud-line"></i> MediaFire Tải Ngay</span>
-                  </div>
-                  <div class="card-actions-row">
-                    <button type="button" onclick="event.stopPropagation(); openFeatureModal('locket')" class="px-3.5 py-2 rounded-xl border border-sky-400/40 text-sky-400 text-xs font-bold hover:bg-sky-400/10 transition">
-                      <i class="ri-information-line"></i> Tính năng
-                    </button>
-                    <a href="https://www.mediafire.com/file/kb0exvxbbno624e/Locket_Gold_v1.222.3-gocmod.com.apk/file" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-download-glow flex-1">
-                      <i class="ri-arrow-down-circle-fill text-lg"></i>
-                      <span>Tải Trực Tiếp MediaFire</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 2: TikTok Mod No Watermark -->
-              <div class="apk-card cursor-pointer" onclick="openFeatureModal('tiktok')">
-                <div>
-                  <div class="card-top-content">
-                    <img src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" alt="TikTok Mod" class="app-icon-img bg-slate-900 p-2 border border-rose-500/30">
-                    <div class="card-info">
-                      <div class="card-header-row">
-                        <h3 class="card-title-text">TikTok Mod VIP Pro</h3>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 flex-shrink-0">NO LOGO</span>
-                      </div>
-                      <p class="card-desc-text">Tải video không logo watermark, tự do đổi vùng US/UK/Nhật, chặn 100% quảng cáo và livestream rác.</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-bottom-bar">
-                  <div class="card-meta-row">
-                    <span class="text-rose-400 font-medium flex items-center gap-1"><i class="ri-sparkling-fill"></i> Bấm xem tính năng VIP</span>
-                    <span class="text-emerald-400 font-semibold flex items-center gap-1"><i class="ri-download-cloud-line"></i> MediaFire Tải Ngay</span>
-                  </div>
-                  <div class="card-actions-row">
-                    <button type="button" onclick="event.stopPropagation(); openFeatureModal('tiktok')" class="px-3.5 py-2 rounded-xl border border-rose-400/40 text-rose-400 text-xs font-bold hover:bg-rose-400/10 transition">
-                      <i class="ri-information-line"></i> Tính năng
-                    </button>
-                    <a href="https://www.mediafire.com/file/vrislfposkhow0t/TikTok_You-5.0%252847.4.3%2529.apk/file" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-download-glow btn-download-tiktok flex-1">
-                      <i class="ri-arrow-down-circle-fill text-lg"></i>
-                      <span>Tải Trực Tiếp MediaFire</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 3: Tool Làm Video Threads MMO -->
-              <div class="tool-card cursor-pointer" onclick="openFeatureModal('threads')">
-                <div>
-                  <div class="card-top-content">
-                    <div class="app-icon-img bg-purple-600/20 border border-purple-500/40 flex items-center justify-center text-purple-400 text-2xl flex-shrink-0">
-                      <i class="ri-movie-2-fill"></i>
-                    </div>
-                    <div class="card-info">
-                      <div class="card-header-row">
-                        <h3 class="card-title-text">Tool Làm Video Threads</h3>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 flex-shrink-0">199K VĨNH VIỄN</span>
-                      </div>
-                      <p class="card-desc-text">Tự động cào tâm sự viral trên Threads, ghép giọng đọc AI cảm xúc + video nền triệu view xuất 50-100 video/ngày.</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-bottom-bar">
-                  <div class="card-meta-row">
-                    <span class="text-purple-400 font-medium flex items-center gap-1"><i class="ri-sparkling-fill"></i> Bấm xem chi tiết tool</span>
-                    <span class="text-emerald-400 font-semibold flex items-center gap-1"><i class="ri-infinity-line"></i> Bản Quyền Trọn Đời</span>
-                  </div>
-                  <div class="card-actions-row">
-                    <button type="button" onclick="event.stopPropagation(); openFeatureModal('threads')" class="px-3.5 py-2 rounded-xl border border-purple-400/40 text-purple-400 text-xs font-bold hover:bg-purple-400/10 transition">
-                      <i class="ri-information-line"></i> Chi tiết
-                    </button>
-                    <a href="https://zalo.me/0976976627?text=Chào%20Admin%20BR-34,%20mình%20muốn%20mua%20Tool%20Làm%20Video%20Threads%20giá%20199k%20vĩnh%20viễn" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-download-glow flex-1" style="background: linear-gradient(90deg, #9333ea, #a855f7); color: #fff;">
-                      <i class="ri-shopping-cart-fill text-lg"></i>
-                      <span>Mua Key 199k Vĩnh Viễn</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 4: Tool OnLuyen Trắc Nghiệm -->
-              <div class="tool-card cursor-pointer" onclick="openFeatureModal('onluyen')">
-                <div>
-                  <div class="card-top-content">
-                    <div class="app-icon-img bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 text-2xl flex-shrink-0">
-                      <i class="ri-book-read-fill"></i>
-                    </div>
-                    <div class="card-info">
-                      <div class="card-header-row">
-                        <h3 class="card-title-text">Tool OnLuyen Trắc Nghiệm</h3>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 flex-shrink-0">50K / THÁNG</span>
-                      </div>
-                      <p class="card-desc-text">Tự động quét đề thi, gợi ý đáp án trắc nghiệm chính xác 99%, chạy ngầm an toàn tuyệt đối mọi nền tảng.</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-bottom-bar">
-                  <div class="card-meta-row">
-                    <span class="text-sky-400 font-medium flex items-center gap-1"><i class="ri-sparkling-fill"></i> Bấm xem chi tiết tool</span>
-                    <span class="text-emerald-400 font-semibold flex items-center gap-1"><i class="ri-shield-check-line"></i> An Toàn &amp; Ẩn Danh</span>
-                  </div>
-                  <div class="card-actions-row">
-                    <button type="button" onclick="event.stopPropagation(); openFeatureModal('onluyen')" class="px-3.5 py-2 rounded-xl border border-sky-400/40 text-sky-400 text-xs font-bold hover:bg-sky-400/10 transition">
-                      <i class="ri-information-line"></i> Chi tiết
-                    </button>
-                    <a href="https://zalo.me/0976976627?text=Chào%20Admin%20BR-34,%20mình%20muốn%20thuê%20Key%20Tool%20OnLuyen%20giá%2050k/tháng" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-download-glow flex-1">
-                      <i class="ri-key-fill text-lg"></i>
-                      <span>Thuê Key 50k / Tháng</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 5: Game Khủng Long Chạy Online -->
-              <div class="tool-card cursor-pointer" onclick="openFeatureModal('khunglong')">
-                <div>
-                  <div class="card-top-content">
-                    <div class="app-icon-img bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-2xl flex-shrink-0">
-                      <i class="ri-gamepad-fill"></i>
-                    </div>
-                    <div class="card-info">
-                      <div class="card-header-row">
-                        <h3 class="card-title-text">Khủng Long Chạy Online</h3>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 flex-shrink-0">CHƠI FREE</span>
-                      </div>
-                      <p class="card-desc-text">Bản nâng cấp khủng long mất mạng với 4 map, cưỡi Xe tăng / UFO, chém kiếm bắn súng &amp; 9 skin.</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-bottom-bar">
-                  <div class="card-meta-row">
-                    <span class="text-amber-400 font-medium flex items-center gap-1"><i class="ri-gamepad-line"></i> Chơi trên web</span>
-                    <span class="text-emerald-400 font-semibold flex items-center gap-1"><i class="ri-smartphone-line"></i> PC &amp; Mobile</span>
-                  </div>
-                  <div class="card-actions-row">
-                    <button type="button" onclick="event.stopPropagation(); openFeatureModal('khunglong')" class="px-3.5 py-2 rounded-xl border border-amber-400/40 text-amber-400 text-xs font-bold hover:bg-amber-400/10 transition">
-                      <i class="ri-information-line"></i> Chi tiết
-                    </button>
-                    <a href="https://khung-long-chay.vercel.app/" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-download-glow flex-1">
-                      <i class="ri-play-circle-fill text-lg"></i>
-                      <span>Chơi Game Ngay</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 6: TSA Practice Studio -->
-              <div class="tool-card cursor-pointer" onclick="openFeatureModal('tsa')">
-                <div>
-                  <div class="card-top-content">
-                    <div class="app-icon-img bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-400 text-2xl flex-shrink-0">
-                      <i class="ri-graduation-cap-fill"></i>
-                    </div>
-                    <div class="card-info">
-                      <div class="card-header-row">
-                        <h3 class="card-title-text">TSA Practice Studio</h3>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex-shrink-0">ĐỀ TSA FREE</span>
-                      </div>
-                      <p class="card-desc-text">Web luyện đề Đánh giá tư duy (TSA — ĐHBK Hà Nội) với 3 chế độ làm đề, công thức KaTeX &amp; chấm tự động.</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-bottom-bar">
-                  <div class="card-meta-row">
-                    <span class="text-indigo-400 font-medium flex items-center gap-1"><i class="ri-book-open-line"></i> Ôn thi miễn phí</span>
-                    <span class="text-emerald-400 font-semibold flex items-center gap-1"><i class="ri-check-double-line"></i> Chấm tự động</span>
-                  </div>
-                  <div class="card-actions-row">
-                    <button type="button" onclick="event.stopPropagation(); openFeatureModal('tsa')" class="px-3.5 py-2 rounded-xl border border-indigo-400/40 text-indigo-400 text-xs font-bold hover:bg-indigo-400/10 transition">
-                      <i class="ri-information-line"></i> Chi tiết
-                    </button>
-                    <a href="https://tsa-practice-studio.vercel.app/" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="btn-download-glow flex-1" style="background: linear-gradient(90deg, #4f46e5, #6366f1); color: #fff;">
-                      <i class="ri-external-link-fill text-lg"></i>
-                      <span>Vào Làm Đề TSA</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 7: Code Video Lyrics Giáng Sinh (VS Code Free Source) -->
-              <div class="tool-card cursor-pointer sm:col-span-2" onclick="openFeatureModal('christmas')">
-                <div>
-                  <div class="card-top-content">
-                    <div class="app-icon-img bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-2xl flex-shrink-0">
-                      <i class="ri-snowy-fill"></i>
-                    </div>
-                    <div class="card-info">
-                      <div class="card-header-row">
-                        <h3 class="card-title-text">Code Lyrics Giáng Sinh (VS Code)</h3>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex-shrink-0">FREE SOURCE</span>
-                      </div>
-                      <p class="card-desc-text">Code Python chạy lyrics Chờ Anh Chút Thôi x Chẳng Giống Giáng Sinh trong VS Code với màu TrueColor &amp; nhạc nền.</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-bottom-bar">
-                  <div class="card-meta-row">
-                    <span class="text-emerald-400 font-medium flex items-center gap-1"><i class="ri-gift-2-line"></i> Chia sẻ miễn phí</span>
-                    <span class="text-sky-400 font-semibold flex items-center gap-1"><i class="ri-file-code-line"></i> Python + Audio MP3</span>
-                  </div>
-                  <div class="card-actions-row flex-wrap">
-                    <button type="button" onclick="event.stopPropagation(); openFeatureModal('christmas')" class="px-3.5 py-2 rounded-xl border border-emerald-400/40 text-emerald-400 text-xs font-bold hover:bg-emerald-400/10 transition">
-                      <i class="ri-eye-line"></i> Chi tiết &amp; Copy Code
-                    </button>
-                    <a href="./downloads/christmas-lyrics-vscode.zip" download="christmas-lyrics-vscode.zip" onclick="event.stopPropagation()" class="btn-download-glow flex-1">
-                      <i class="ri-download-cloud-2-fill text-lg"></i>
-                      <span>Tải Trọn Bộ Code + Nhạc (.ZIP)</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          <!-- Support box -->
-          <div class="rounded-2xl border border-border bg-primary-foreground/50 p-4 flex flex-col gap-3">
-            <h4 class="font-bold text-sm text-sky-400 flex items-center gap-2">
-              <i class="ri-shield-check-fill"></i> Cam kết chất lượng từ BR-34:
-            </h4>
-            <ul class="text-xs text-muted-foreground space-y-1.5 leading-relaxed">
-              <li>• <strong>File sạch 100%:</strong> Toàn bộ APK đều được quét virus kỹ lưỡng trước khi tải lên MediaFire.</li>
-              <li>• <strong>Bảo hành key tool:</strong> Hỗ trợ kích hoạt, hướng dẫn cài đặt và bảo hành 1 đổi 1 trong suốt thời gian sử dụng.</li>
-              <li>• <strong>Cập nhật liên tục:</strong> Khi Locket hoặc TikTok ra bản cập nhật mới, BR-34 sẽ update link tải ngay trong nhóm Zalo/Tele.</li>
-            </ul>
-            <div class="pt-2 border-t border-border flex items-center justify-between text-xs">
-              <span class="text-muted-foreground">Gặp sự cố khi cài đặt hoặc muốn test tool?</span>
-              <a href="https://zalo.me/0976976627" target="_blank" rel="noopener" class="text-sky-400 font-semibold hover:underline">
-                Liên hệ Zalo Admin: 0976.976.627 &rarr;
-              </a>
-            </div>
-          </div>
-        </section>
-      `,
-
-      locketlam: `
-        <section class="animate flex flex-col gap-y-5 show">
-          <div class="flex items-center justify-between border-b border-border pb-3">
-            <h2 class="text-xl font-bold text-sky-400">Trạng Thái Máy Chủ Hệ Thống BR-34</h2>
-            <a href="#home" data-page="home" class="spa-link text-xs px-3 py-1.5 rounded-lg border border-border bg-primary-foreground hover:border-sky-400">← Quay lại</a>
-          </div>
-          <div class="flex flex-col gap-3">
-            <div class="rounded-xl border border-border bg-primary-foreground p-4 flex items-center justify-between">
-              <div>
-                <h3 class="font-bold text-sm">Máy Chủ Kho Bản Quyền & Tài Nguyên Số (BR-34)</h3>
-                <p class="text-xs text-muted-foreground">https://shopbybrays.vercel.app/ • Bấm vào huy hiệu để đo lại Ping</p>
-              </div>
-              <span class="server-ping-badge cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold border" data-ping-url="https://shopbybrays.vercel.app/">
-                <span class="status-dot w-2 h-2 rounded-full"></span>
-                <span class="ping-val">Đang đo...</span>
-              </span>
-            </div>
-            <div class="rounded-xl border border-border bg-primary-foreground p-4 flex items-center justify-between">
-              <div>
-                <h3 class="font-bold text-sm">Cổng Tăng Tương Tác MXH Tự Động 24/7</h3>
-                <p class="text-xs text-muted-foreground">API xử lý đơn hàng Facebook, TikTok, Zalo, Telegram</p>
-              </div>
-              <span class="server-ping-badge cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold border" data-ping-url="https://zalo.me/0976976627">
-                <span class="status-dot w-2 h-2 rounded-full"></span>
-                <span class="ping-val">Đang đo...</span>
-              </span>
             </div>
           </div>
         </section>
@@ -3981,7 +3638,7 @@
         <h4 class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
           <i class="ri-sparkling-fill"></i> TÍNH NĂNG ĐẶC BIỆT ĐỘC QUYỀN:
         </h4>
-        <ul id="modalFeatureList" class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+        <ul id="modalFeatureList" class="space-y-2.5 text-xs text-[var(--feature-text)] leading-relaxed">
         </ul>
       </div>
 
@@ -4007,7 +3664,7 @@
         ],
         downloadUrl: "https://www.mediafire.com/file/kb0exvxbbno624e/Locket_Gold_v1.222.3-gocmod.com.apk/file",
         btnText: "Tải Trực Tiếp MediaFire (Không Cần Vượt)",
-        btnClass: "btn-download-glow w-full"
+        btnClass: "glass-btn glass-btn-primary w-full"
       },
       tiktok: {
         title: "TikTok Mod VIP Pro",
@@ -4023,7 +3680,7 @@
         ],
         downloadUrl: "https://www.mediafire.com/file/vrislfposkhow0t/TikTok_You-5.0%252847.4.3%2529.apk/file",
         btnText: "Tải Trực Tiếp MediaFire (Không Cần Vượt)",
-        btnClass: "btn-download-glow btn-download-tiktok w-full"
+        btnClass: "glass-btn glass-btn-tiktok w-full"
       },
       threads: {
         title: "Tool Tự Động Làm Video Threads MMO",
@@ -4039,7 +3696,7 @@
         ],
         zaloUrl: "https://zalo.me/0976976627?text=" + encodeURIComponent("Chào Admin BR-34, mình muốn mua Tool Làm Video Threads giá 199k vĩnh viễn"),
         btnText: "Nhắn Zalo Mua Key 199k (Vĩnh Viễn)",
-        btnClass: "btn-download-glow w-full"
+        btnClass: "glass-btn glass-btn-primary w-full"
       },
       onluyen: {
         title: "Tool Hỗ Trợ Ôn Luyện Trắc Nghiệm Tự Động",
@@ -4055,7 +3712,7 @@
         ],
         zaloUrl: "https://zalo.me/0976976627?text=" + encodeURIComponent("Chào Admin BR-34, mình muốn thuê Key Tool OnLuyen giá 50k/tháng"),
         btnText: "Nhắn Zalo Kích Hoạt Key 50k/Tháng",
-        btnClass: "btn-download-glow w-full"
+        btnClass: "glass-btn glass-btn-primary w-full"
       },
       christmas: {
         title: "Code Lyrics Giáng Sinh (VS Code)",
@@ -4074,7 +3731,7 @@
         secondaryFileName: "christmas_lyrics.py",
         copyFileUrl: "./downloads/christmas_lyrics.py",
         btnText: "Tải Trọn Bộ (.ZIP)",
-        btnClass: "btn-download-glow w-full"
+        btnClass: "glass-btn glass-btn-primary w-full"
       },
       khunglong: {
         title: "Khủng Long Chạy Online",
