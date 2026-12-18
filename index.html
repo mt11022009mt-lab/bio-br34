@@ -12,7 +12,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="google-site-verification" content="oJaGIbTibxuXLGQhvqtK3rMbgvzjUv2yFnd_cdaQtPo" />
   <link rel="canonical" href="https://bio-br34.vercel.app/" />
-  <meta name="theme-color" content="#050811" />
+  <meta name="theme-color" content="#080c1a" />
 
   <!-- Schema.org Person, WebSite & Ecosystem Catalog -->
   <script type="application/ld+json">
@@ -72,681 +72,138 @@
 
   <style>
     :root {
-      --bg-base: #050811;
-      --bg-elevated: rgba(15, 23, 42, 0.56);
-      --bg-glass-strong: rgba(17, 25, 40, 0.72);
-      --bg-pill: rgba(255, 255, 255, 0.06);
-      --bg-pill-hover: rgba(255, 255, 255, 0.12);
-      --ink: #f1f5f9;
-      --ink-muted: #94a3b8;
-      --ink-soft: #cbd5e1;
-      --border-glass: rgba(255, 255, 255, 0.14);
-      --border-specular: rgba(255, 255, 255, 0.28);
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --accent-warm: #fbbf24;
-      --accent-emerald: #34d399;
-      --shadow-glass: 0 20px 50px -15px rgba(2, 6, 23, 0.75);
-      --input-bg: rgba(15, 23, 42, 0.64);
-      --orb-opacity: 0.42;
-      --modal-backdrop: rgba(3, 6, 16, 0.78);
+      color-scheme: dark;
+      --bg: #080c1a;
+      --panel: #10172a;
+      --border-glass: #27314a;
+      --bg-pill: #141d32;
+      --ink: #f7f8ff;
+      --ink-soft: #c2cbe1;
+      --ink-muted: #a1acc6;
+      --accent: #58ebe6;
+      --fill: #58ebe6;
+      --modal-backdrop: #010513bb;
     }
-
     html.light {
-      --bg-base: #edf3fa;
-      --bg-elevated: rgba(255, 255, 255, 0.78);
-      --bg-glass-strong: rgba(255, 255, 255, 0.92);
-      --bg-pill: rgba(15, 23, 42, 0.055);
-      --bg-pill-hover: rgba(15, 23, 42, 0.10);
-      --ink: #0f172a;
-      --ink-muted: #475569;
-      --ink-soft: #334155;
-      --border-glass: rgba(15, 23, 42, 0.10);
-      --border-specular: rgba(255, 255, 255, 0.96);
-      --accent: #0369a1;
-      --accent-2: #4338ca;
-      --accent-warm: #b45309;
-      --accent-emerald: #047857;
-      --shadow-glass: 0 16px 40px -14px rgba(15, 23, 42, 0.12);
-      --input-bg: rgba(255, 255, 255, 0.85);
-      --orb-opacity: 0.24;
-      --modal-backdrop: rgba(15, 23, 42, 0.45);
+      color-scheme: light;
+      --bg: #f2f6ff;
+      --panel: #fff;
+      --border-glass: #d4def0;
+      --bg-pill: #e5edf9;
+      --ink: #101737;
+      --ink-soft: #354065;
+      --ink-muted: #526081;
+      --accent: #006d75;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      min-height: 100vh;
-      background-color: var(--bg-base);
-      color: var(--ink);
-      font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, sans-serif;
-      line-height: 1.6;
-      overflow-x: clip;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* Ambient Refractive Mesh Orbs (Liquid Glass Backdrop) */
-    .ambient-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .ambient-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: var(--orb-opacity);
-      transform: translateZ(0);
-    }
-    .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, #0ea5e9, transparent 70%); top: -140px; left: -100px; }
-    .orb-2 { width: 480px; height: 480px; background: radial-gradient(circle, #6366f1, transparent 70%); top: 18%; right: -140px; }
-    .orb-3 { width: 560px; height: 560px; background: radial-gradient(circle, #0284c7, transparent 72%); bottom: -180px; left: 26%; opacity: calc(var(--orb-opacity) * 0.72); }
-
-    .ambient-grid {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, black 35%, transparent 100%);
-    }
-
-    /* Liquid Glass Surface Primitive */
-    .liquid-glass {
-      background: var(--bg-elevated);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
-      border: 1px solid var(--border-glass);
-      box-shadow:
-        inset 0 1px 0 var(--border-specular),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-        var(--shadow-glass);
-    }
-
-    .liquid-glass-strong {
-      background: var(--bg-glass-strong);
-      backdrop-filter: blur(34px) saturate(195%);
-      -webkit-backdrop-filter: blur(34px) saturate(195%);
-      border: 1px solid var(--border-glass);
-      box-shadow:
-        inset 0 1px 0 var(--border-specular),
-        var(--shadow-glass);
-    }
-
-    .shell {
-      position: relative;
-      z-index: 1;
-      width: min(1160px, calc(100% - 28px));
-      margin: 0 auto;
-      padding-bottom: 84px;
-    }
-
-    /* Top Sticky Glass Navbar */
-    .topbar-wrap {
-      position: sticky;
-      top: 14px;
-      z-index: 40;
-      padding-top: 14px;
-      margin-bottom: 26px;
-    }
+    * { box-sizing: border-box; padding: 0; margin: 0; }
+    html { scroll-padding-top: 88px; scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 'Be Vietnam Pro', system-ui, sans-serif; }
+    a { text-decoration: none; color: inherit; }
+    button, input { font: inherit; color: inherit; background: none; border: 0; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: min(1180px, 88%); margin-inline: auto; }
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 20px;
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-glass);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: var(--ink);
-      min-width: 0;
-    }
-    .brand-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      object-fit: cover;
-      border: 1.5px solid var(--border-specular);
-      flex-shrink: 0;
-    }
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-      min-width: 0;
-      overflow: hidden;
-    }
-    .brand-name {
-      font-weight: 700;
-      font-size: 0.94rem;
-      letter-spacing: -0.01em;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .brand-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--accent);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .bar-inner, .brand, nav, .tools, .tools button, .profile, .actions, .quick, .quick a,
+    .btn-primary, .btn-glass, .section-head, h2, .search, #filterPills, .filter-btn,
+    .eco-actions, .card-btn, .social-grid, .social-pill { display: flex; align-items: center; }
+    .bar-inner { height: 70px; justify-content: space-between; position: relative; }
+    .brand { font: 800 25px 'Plus Jakarta Sans', sans-serif; letter-spacing: -1.2px; gap: 8px; }
+    .brand svg { color: var(--accent); margin-left: -4px; }
+    nav { position: absolute; left: 50%; transform: translateX(-50%); gap: 36px; height: 100%; }
+    nav a { display: grid; place-items: center; height: 100%; font-weight: 500; font-size: 14px; color: var(--ink-soft); }
+    nav a[aria-current] { color: var(--accent); border-bottom: 2px solid var(--accent); padding-top: 2px; }
+    nav a:hover, .social-pill:hover { color: var(--accent); }
+    .tools { gap: 6px; position: relative; }
+    .tools button { justify-content: center; min-width: 38px; height: 38px; border-radius: 10px; font-size: 20px; }
+    .tools button:hover { background: var(--bg-pill); }
+    #musicTopBtn { font-size: 13px; font-weight: 500; padding: 0 12px; border: 1px solid var(--border-glass); border-radius: 22px; gap: 10px; margin-right: 6px; }
+    #audioIcon { font-size: 17px; }
+    #audioState:not(:empty) { position: absolute; top: 112%; right: 0; background: var(--panel); padding: 10px; border-radius: 8px; width: 220px; font-size: 13px; }
+    .wave { display: flex; align-items: center; gap: 2px; height: 18px; }
+    .wave b { background: var(--accent); width: 2px; height: 6px; }
+    .wave b:nth-child(even) { height: 12px; animation-delay: -.3s; }
+    .wave b:nth-child(3) { height: 17px; animation-delay: -.5s; }
+    .playing b { animation: beat .65s ease-in-out infinite alternate; }
+    @keyframes beat { to { transform: scaleY(.32); } }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--bg-pill);
-      padding: 4px;
-      border-radius: 999px;
-      border: 1px solid var(--border-glass);
+    /* Rooftop */
+    #top { position: relative; isolation: isolate; background: #030326; color: white; overflow: hidden; }
+    
+    #top::after { content: ''; position: absolute; inset: auto 0 0; height: 14%; background: linear-gradient(transparent, var(--bg)); z-index: -1; }
+    .intro { min-height: clamp(438px, 34vw, 600px); padding-block: 44px 54px; display: flex; flex-direction: column; justify-content: center; }
+    .profile { font-size: 16px; font-weight: 600; gap: 11px; }
+    .profile img { object-fit: cover; border-radius: 50%; border: 2px solid #a1dbfd80; }
+    .profile i { color: var(--fill); margin-left: -5px; font-size: 18px; }
+    h1 { width: clamp(305px, 27vw, 398px); margin: 20px 0 16px; }
+    h1 svg { display: block; width: 100%; filter: drop-shadow(0 4px #6865bf); }
+    .intro p { font-size: clamp(16px, 1.24vw, 19px); color: #d3d9f4; max-width: min(26em, 44%); line-height: 1.7; text-wrap: pretty; }
+    .actions { gap: 14px; margin: 26px 0 24px; }
+    .btn-primary, .btn-glass, .card-btn {
+      padding: 0 19px; min-height: 46px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      justify-content: center; gap: 10px; border: 1px solid var(--border-glass); background: var(--bg-pill);
     }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--ink-muted);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 6px 13px;
-      border-radius: 999px;
-      transition: background-color 0.2s, color 0.2s;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      background: var(--bg-pill-hover);
-      color: var(--ink);
-    }
+    .actions .btn-glass { border-color: #ffffff42; background: #181b40d9; }
+    .btn-primary { background: var(--fill); border-color: transparent; color: #031d2d; font-weight: 700; }
+    .actions i { font-size: 18px; }
+    .quick { gap: 24px; font-size: 13px; font-weight: 500; color: #ced2ed; }
+    .quick a { gap: 7px; }
+    .quick i { font-size: 19px; }
+    .quick a:hover { color: var(--fill); }
+    .btn-primary:hover { background: #93fffa; }
+    .btn-glass:hover, .card-btn:hover, .filter-btn:hover, .search:focus-within, .eco-card:hover { border-color: var(--accent); }
+    #top :focus-visible { outline-color: var(--fill); }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .icon-btn {
-      height: 36px;
-      min-width: 36px;
-      padding: 0 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border-glass);
-      background: var(--bg-pill);
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      font-family: inherit;
-      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .icon-btn:hover {
-      background: var(--bg-pill-hover);
-      border-color: var(--border-specular);
-    }
-    .icon-btn:active { transform: scale(0.96); }
-    .icon-btn.playing { color: var(--accent); border-color: rgba(56, 189, 248, 0.45); }
-
-    /* Hero Section */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 18px;
-      margin-bottom: 22px;
-    }
-    .hero-card {
-      border-radius: 28px;
-      padding: 28px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(600px circle at 10% 0%, rgba(56, 189, 248, 0.11), transparent 55%);
-      pointer-events: none;
-    }
-    .hero-top {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-avatar-wrap {
-      position: relative;
-      flex-shrink: 0;
-    }
-    .hero-avatar {
-      width: 82px;
-      height: 82px;
-      border-radius: 24px;
-      object-fit: cover;
-      border: 2px solid var(--border-specular);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
-    .status-dot {
-      position: absolute;
-      right: -3px;
-      bottom: -3px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      border: 3px solid var(--bg-base);
-    }
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .hero-title {
-      font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
-      font-size: clamp(1.55rem, 2.7vw, 2.15rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.18;
-    }
-    .hero-sub {
-      color: var(--ink-muted);
-      font-size: 0.94rem;
-      margin-top: 6px;
-      max-width: 58ch;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-quote {
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: var(--bg-pill);
-      border: 1px solid var(--border-glass);
-      font-size: 0.85rem;
-      color: var(--ink-soft);
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-      position: relative;
-      z-index: 1;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0369a1, #1d4ed8);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.55);
-      cursor: pointer;
-      font-family: inherit;
-      transition: transform 0.15s ease, filter 0.2s ease;
-    }
-    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-glass {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 14px;
-      background: var(--bg-pill);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.88rem;
-      text-decoration: none;
-      border: 1px solid var(--border-glass);
-      cursor: pointer;
-      font-family: inherit;
-      transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
-    }
-    .btn-glass:hover {
-      background: var(--bg-pill-hover);
-      border-color: var(--border-specular);
-      transform: translateY(-1px);
-    }
-
-    /* Bento Stats + Social Dock */
-    .hero-side {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .stats-bento {
-      border-radius: 24px;
-      padding: 18px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .stat-tile {
-      border-radius: 16px;
-      padding: 13px 14px;
-      background: var(--bg-pill);
-      border: 1px solid var(--border-glass);
-    }
-    .stat-val {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--ink);
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-    .stat-val small {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .social-dock {
-      border-radius: 24px;
-      padding: 16px 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .social-dock-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .social-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .social-pill {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 11px;
-      border-radius: 13px;
-      background: var(--bg-pill);
-      border: 1px solid var(--border-glass);
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
-      min-width: 0;
-    }
-    .social-pill span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .social-pill:hover {
-      background: var(--bg-pill-hover);
-      border-color: var(--border-specular);
-      transform: translateY(-1px);
-    }
-
-    /* Filter & Search Bar */
-    .controls-bar {
-      border-radius: 22px;
-      padding: 14px 16px;
-      margin-bottom: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .filter-btn {
-      border: 1px solid var(--border-glass);
-      background: var(--bg-pill);
-      color: var(--ink-muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-    }
-    .filter-btn:hover {
-      color: var(--ink);
-      background: var(--bg-pill-hover);
-    }
-    .filter-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.24));
-      color: var(--ink);
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    }
-    .search-box {
-      position: relative;
-      min-width: 230px;
-      flex: 0 1 280px;
-    }
-    .search-box i {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-muted);
-      font-size: 0.95rem;
-    }
-    .search-box input {
-      width: 100%;
-      padding: 9px 12px 9px 36px;
-      border-radius: 13px;
-      border: 1px solid var(--border-glass);
-      background: var(--input-bg);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.85rem;
-      transition: border-color 0.2s;
-    }
-    .search-box input:focus { border-color: var(--accent); }
-
-    /* Ecosystem Section & Cards */
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .section-title {
-      font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
-      font-size: 1.28rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-    }
-    .section-desc {
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-    }
-    .eco-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 34px;
-    }
-    .eco-card {
-      border-radius: 24px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      position: relative;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .eco-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-specular);
-    }
-    .eco-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .eco-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 1.28rem;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      flex-shrink: 0;
-    }
-    .badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-    .badge-live { color: #34d399; background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.35); }
-    .badge-dev { color: #fbbf24; background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.35); }
-    .badge-app { color: #38bdf8; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); }
-    .badge-bot { color: #a78bfa; background: rgba(139, 92, 246, 0.16); border-color: rgba(167, 139, 250, 0.35); }
-
-    html.light .badge-live { color: #065f46; }
-    html.light .badge-dev { color: #92400e; }
-    html.light .badge-app { color: #075985; }
-    html.light .badge-bot { color: #5b21b6; }
-    html.light .eco-icon {
-      filter: saturate(1.25) brightness(0.68);
-      border-color: rgba(15, 23, 42, 0.12);
-    }
-
-    .eco-title {
-      font-size: 1.03rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
-    }
-    .eco-cat {
-      font-size: 0.76rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .eco-summary {
-      font-size: 0.855rem;
-      color: var(--ink-muted);
-      line-height: 1.55;
-    }
-    .eco-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-glass);
-    }
-    .eco-bullets li {
-      font-size: 0.8rem;
-      color: var(--ink-soft);
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      line-height: 1.45;
-    }
-    .eco-bullets i {
-      color: var(--accent);
-      margin-top: 2px;
-      flex-shrink: 0;
-    }
-    .eco-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding-top: 4px;
-    }
-    .card-btn {
-      flex: 1 1 112px;
-      text-align: center;
-      padding: 8px 10px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      cursor: pointer;
-      font-family: inherit;
-      border: 1px solid var(--border-glass);
-      background: var(--bg-pill);
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background-color 0.2s, border-color 0.2s;
-    }
-    .card-btn:hover { background: var(--bg-pill-hover); border-color: var(--border-specular); }
-    .card-btn.primary {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: rgba(56, 189, 248, 0.36);
-      color: var(--ink);
-    }
-    .card-btn.primary:hover { background: rgba(56, 189, 248, 0.26); }
-
+    /* Project library */
+    #ecosystem { padding-block: 34px 56px; }
+    .section-head { justify-content: space-between; gap: 16px; }
+    h2 { font: 800 clamp(24px, 2.25vw, 34px)/1.3 'Plus Jakarta Sans', sans-serif; letter-spacing: -.045em; gap: 12px; }
+    #resultCount { font: 600 14px 'Be Vietnam Pro', sans-serif; letter-spacing: 0; color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, transparent); border-radius: 9px; padding: 5px 9px; }
+    .search, .filter-btn, .liquid-glass, .modal-box { background: var(--panel); border: 1px solid var(--border-glass); }
+    .search { width: 290px; border-radius: 11px; height: 43px; padding: 0 12px; gap: 10px; color: var(--ink-muted); }
+    .search i { font-size: 18px; }
+    .search input { min-width: 0; flex: 1; outline: none; font-size: 14px; color: var(--ink); }
+    .search input::placeholder { color: var(--ink-muted); }
+    kbd { font: 12px monospace; border: 1px solid var(--border-glass); padding: 3px 6px; border-radius: 5px; }
+    #filterPills { gap: 9px; margin: 22px 0 25px; flex-wrap: wrap; }
+    .filter-btn { padding: 0 15px; min-height: 39px; gap: 8px; border-radius: 30px; font-weight: 500; white-space: nowrap; font-size: 13px; color: var(--ink-soft); }
+    .filter-btn i { font-size: 17px; }
+    .filter-btn.active { color: #051927; background: var(--fill); font-weight: 700; border-color: var(--fill); }
+    #ecoGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .eco-card { border-radius: 17px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s; }
+    .card-body { padding: 21px; display: flex; flex-direction: column; flex: 1; }
+    .eco-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+    .eco-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; font-size: 23px; border-radius: 12px; }
+    .light .eco-icon { background: #182341 !important; }
+    .badge { display: inline-block; color: var(--ink-soft); font-size: 11px; font-weight: 600; background: var(--bg-pill); border-radius: 6px; padding: 4px 9px; }
+    .badge-live, .badge-bot { color: var(--accent); }
+    .badge-dev { color: #ffbb88; }
+    .light .badge-dev { color: #9b3c00; }
+    .eco-cat { color: var(--ink-muted); font-size: 12px; display: flex; align-items: center; gap: 7px; font-weight: 500; }
+    .eco-cat i { font-size: 18px; color: var(--accent); }
+    h3 { font-size: 19px; letter-spacing: -.035em; line-height: 1.45; overflow-wrap: anywhere; }
+    .eco-summary, .eco-bullets { font-size: 14px; color: var(--ink-soft); line-height: 1.7; margin: 9px 0 22px; }
+    .eco-bullets { list-style: none; }
+    .eco-bullets li { display: flex; gap: 10px; margin-bottom: 8px; }
+    .eco-bullets i { color: var(--accent); }
+    .eco-actions { margin-top: auto; gap: 10px; justify-content: space-between; border-top: 1px solid var(--border-glass); padding-top: 16px; }
+    .card-btn { min-height: 38px; font-size: 13px; gap: 6px; padding: 0 12px; }
+    .primary { color: var(--accent); }
+    .eco-actions .primary { padding: 0; border: none; background: none; }
+    .eco-actions .primary:hover { text-decoration: underline; }
+    .empty-state { padding: 36px 20px; text-align: center; grid-column: 1/-1; overflow-wrap: anywhere; border-radius: 15px; }
+    .empty-state button { display: block; margin: 12px auto 0; color: var(--accent); }
+    #contact { border-top: 1px solid var(--border-glass); padding-top: 40px; }
+    .section-desc, .footer { color: var(--ink-muted); font-size: 14px; margin-top: 12px; }
+    .social-grid { flex-wrap: wrap; gap: 12px 24px; margin: 24px 0; }
+    .social-pill { gap: 6px; font-size: 14px; }
+    .social-pill i { font-size: 20px; }
+    .footer { padding: 22px 0; border-top: 1px solid var(--border-glass); display: flex; gap: 15px; justify-content: space-between; align-items: center; flex-wrap: wrap; font-size: 12px; }
+    body:has(.modal-overlay.open) { overflow: hidden; }
     /* Contact Hub */
     .contact-grid {
       display: grid;
@@ -808,179 +265,196 @@
       font-size: 1.1rem;
     }
 
-    /* Floating Mini Audio Player */
-    .audio-pill {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 50;
-      border-radius: 999px;
-      padding: 8px 14px 8px 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      max-width: calc(100vw - 36px);
+    @media (max-width: 1100px) {
+      .wrap { width: 92%; }
+      
+      .filter-btn { padding-inline: 12px; }
+      .card-body { padding: 16px; }
+      #ecoGrid { gap: 14px; }
     }
-    .audio-disc {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      cursor: pointer;
-      border: none;
-      flex-shrink: 0;
+    @media (max-width: 960px) {
+      
+      nav { gap: 19px; left: 45%; }
+      .tools .qr { display: none; }
+      .intro p { max-width: 49%; text-shadow: 0 1px 4px #000; }
+      #ecoGrid, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .actions { gap: 9px; }
+      .actions a { font-size: 13px; padding-inline: 13px; }
+      .card-body { padding: 19px; }
     }
-    .audio-disc.spinning { animation: spin 4s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .footer {
-      text-align: center;
-      padding: 22px 16px;
-      border-radius: 22px;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
+    @media (max-width: 740px) {
+      .bar-inner { height: 60px; }
+      .brand { font-size: 21px; gap: 6px; }
+      .brand svg { width: 34px; }
+      .tools { gap: 1px; }
+      .tools .qr { display: flex; }
+      nav { position: static; transform: none; margin-left: auto; margin-right: 16px; font-size: 13px; }
+      nav a:not([href="#contact"]) { display: none; }
+      nav a { font-size: 13px; }
+      .wrap { width: 90%; }
+      .intro { padding: 30px 0 clamp(244px, 63vw, 383px); min-height: 0; }
+      
+      #top::after { height: 6%; }
+      .profile { font-size: 14px; }
+      .profile img { width: 31px; height: 31px; }
+      h1 { width: min(64vw, 300px); margin: 16px 0 13px; }
+      .intro p { max-width: 28em; font-size: 15px; }
+      .actions { margin: 19px 0 13px; }
+      .actions a { gap: 7px; min-height: 42px; }
+      .quick { gap: 19px; font-size: 12px; }
+      .quick a { gap: 5px; }
+      .quick i { font-size: 17px; }
+      .section-head { align-items: stretch; flex-direction: column; }
+      .search { width: 100%; }
+      .search input { font-size: 16px; }
+      kbd { display: none; }
+      #ecosystem { padding-block: 23px 34px; }
+      #filterPills { margin: 15px 0 19px; gap: 8px; }
+      .filter-btn { font-size: 12px; min-height: 36px; padding-inline: 11px; gap: 6px; }
+      .filter-btn i { font-size: 15px; }
+      .modal-box { padding: 18px; }
+      .footer { justify-content: center; text-align: center; }
     }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 20px;
-      border-radius: 22px;
-      color: var(--ink-muted);
+    @media (max-width: 650px) {
+      #ecoGrid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+      .contact-card { border-radius: 14px; }
     }
-
-    /* Responsive */
-    @media (max-width: 980px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .eco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 490px) {
+      #musicTopBtn span:nth-child(2) { display: none; }
+      #musicTopBtn { padding-inline: 9px; gap: 5px; margin: 0; }
+      .filter-btn { padding-inline: 10px; gap: 4px; }
+      #filterPills { column-gap: 6px; }
+      .long-label { display: none; }
     }
-    @media (max-width: 640px) {
-      .nav-links, .hidden-sm { display: none; }
-      .eco-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .hero-card { padding: 20px; }
-      .hero-top { flex-direction: column; align-items: flex-start; }
-      .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 380px) {
+      .tools .qr { display: none; }
+      .actions a { padding-inline: 10px; font-size: 12px; }
+      .quick { gap: 13px; }
+      .card-body { padding: 15px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+
+    /* Real product imagery and type based covers */
+    #top { background: #0a0f1e; }
+    .hero-sites { position:absolute; top:0; bottom:0; left:48%; right:0; pointer-events:none; overflow:hidden;
+      background:radial-gradient(ellipse at 55% 46%, #193154 0%, transparent 67%); }
+    .hero-site { position:absolute; overflow:hidden; border:1px solid #7990be70; border-radius:12px;
+      box-shadow:0 24px 70px #020713ae; background:#0b1328; }
+    .hero-site img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+    .hero-site-main { width:66%; height:66%; top:10%; left:12%; transform:rotate(-5deg); z-index:2; }
+    .hero-site-shop { width:53%; height:48%; top:48%; left:42%; transform:rotate(8deg); z-index:3; }
+    .hero-site-tsa { width:44%; height:39%; top:1%; left:63%; transform:rotate(9deg); z-index:1; }
+    .intro { position:relative; z-index:2; }
+    #top::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#0a0f1e 5%,#0a0f1ef0 29%,transparent 68%); z-index:1; pointer-events:none; }
+    .project-cover { aspect-ratio:2; position:relative; overflow:hidden; background:#0e162a; border-bottom:1px solid var(--border-glass); }
+    .project-cover img { width:100%; height:100%; display:block; object-fit:cover; object-position:top; }
+    .cover-kind { position:absolute; bottom:8px; right:8px; font-size:10px; padding:3px 7px; border-radius:5px; background:#061021df; color:#e3edff; }
+    .cover-type { height:100%; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:25px 30px; position:relative; overflow:hidden;
+      background:linear-gradient(135deg,#15254a,#0b1429 72%); color:#eaf2ff; }
+    .cover-type::before { content:''; position:absolute; width:130px; height:130px; right:-25px; bottom:-60px; border:1px solid currentColor; border-radius:50%; opacity:.17; box-shadow:0 0 0 23px #ffffff0b,0 0 0 48px #ffffff08; }
+    .cover-type i { font-size:38px; margin-bottom:10px; color:var(--cover-accent); }
+    .cover-type span { font:700 clamp(17px,1.65vw,25px)/1.2 'Plus Jakarta Sans',sans-serif; max-width:85%; text-wrap:balance; }
+    .cover-type small { margin-top:9px; font-size:11px; opacity:.7; }
+    .cover-ai { --cover-accent:#83d7f6; background:linear-gradient(135deg,#123950,#0b1429 72%); }
+    .cover-game { --cover-accent:#ffb18f; background:linear-gradient(135deg,#43304a,#141226 72%); }
+    .cover-study { --cover-accent:#c0b3ff; background:linear-gradient(135deg,#30315f,#10152d 72%); }
+    .cover-video { --cover-accent:#ffabc8; background:linear-gradient(135deg,#4b294a,#171329 72%); }
+    .cover-bot { --cover-accent:#90e4c8; background:linear-gradient(135deg,#1d494d,#101c2b 72%); }
+    .cover-web { --cover-accent:#f8d588; background:linear-gradient(135deg,#4b3d37,#1c1a29 72%); }
+    @media(max-width:740px) {
+      #top::before { display:none; }
+      .hero-sites { left:0; top:auto; bottom:0; height:46%; background:radial-gradient(ellipse at 50% 45%,#1b3858,transparent 72%); }
+      .hero-site-main { left:7%; top:15%; width:70%; height:62%; }
+      .hero-site-shop { left:51%; top:54%; width:50%; height:39%; }
+      .hero-site-tsa { left:64%; top:4%; width:36%; height:33%; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
-  </div>
-  <div class="ambient-grid" aria-hidden="true"></div>
-
-  <div class="shell">
-    <!-- Top Floating Liquid Glass Navigation -->
-    <div class="topbar-wrap">
-      <header class="topbar liquid-glass">
-        <a href="#top" class="brand">
-          <img class="brand-avatar" src="https://i.postimg.cc/ydDPJG36/1772770755743-215405081644931365-408525348754147443-3c4e7c3d115317eabbaad4b6bbfc4995.jpg" alt="Brays Avatar" />
-          <div class="brand-text">
-            <span class="brand-name">Hệ Sinh Thái Brays</span>
-            <span class="brand-sub">BR-34 • Trần Minh Tuấn</span>
-          </div>
-        </a>
-
-        <nav class="nav-links" aria-label="Điều hướng chính">
-          <a href="#top" class="active">Tổng quan</a>
-          <a href="#ecosystem">Sản phẩm</a>
-          <a href="#contact">Kết nối</a>
-        </nav>
-
-        <div class="top-actions">
-          <button id="musicTopBtn" class="icon-btn" type="button" title="Bật/tắt nhạc nền" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false" onclick="toggleAudio()">
-            <i class="ri-music-2-line"></i>
-            <span class="hidden-sm" id="musicTopLabel">Nhạc</span>
-          </button>
-          <button id="themeBtn" class="icon-btn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng hoặc Tối" aria-pressed="false" onclick="toggleTheme()">
-            <i class="ri-moon-clear-line" id="themeIcon"></i>
-          </button>
-          <button class="icon-btn" type="button" title="Mở mã QR Zalo" aria-label="Mở mã QR Zalo" onclick="openQrModal('Zalo Chính Chủ • 0976976627', 'https://zalo.me/0976976627')">
-            <i class="ri-qr-code-line"></i>
-          </button>
-        </div>
-      </header>
+  <header class="topbar">
+    <div class="wrap bar-inner">
+      <a href="#top" class="brand" aria-label="Brays – Trang chủ">
+        <svg viewBox="0 0 20 16" width="40" height="32" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
+          <path d="M3 1h2v1h2v2h6V2h2V1h2v6h1v6h-2v2H4v-2H2V7h1z"/>
+          <path fill="#081328" d="M5 7h2v4H5zm8 0h2v4h-2zM9 11h2v1H9zM5 4h1v1H5zm9 0h1v1h-1z"/>
+          <path fill="#ff9787" d="M3 11h2v1H3zm12 0h2v1h-2z"/>
+        </svg>
+        Brays
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#top" aria-current="location">Trang chủ</a>
+        <a href="#ecosystem">Dự án</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+      <div class="tools">
+        <button id="musicTopBtn" type="button" onclick="toggleAudio()" aria-pressed="false" aria-label="Phát hoặc tạm dừng Chờ Chút (Brays Mix)" title="Chờ Chút (Brays Mix)">
+          <span class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
+          <span>Chờ Chút</span><i id="audioIcon" class="ri-play-fill"></i>
+        </button>
+        <span id="audioState" role="status"></span>
+        <button id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Giao diện sáng" aria-pressed="false" title="Đổi sáng / tối"><i id="themeIcon" class="ri-sun-line"></i></button>
+        <button class="qr" type="button" title="Mã QR Zalo" aria-label="Mã QR Zalo" onclick="openQrModal('Zalo Chính Chủ • 0976976627', 'https://zalo.me/0976976627')"><i class="ri-qr-code-line"></i></button>
+      </div>
     </div>
+  </header>
 
-    <main>
-    <!-- Hero Section -->
-    <section id="top" class="hero-grid">
-      <div class="hero-card liquid-glass">
-        <div class="hero-top">
-          <div class="hero-avatar-wrap">
-            <img class="hero-avatar" src="https://i.postimg.cc/ydDPJG36/1772770755743-215405081644931365-408525348754147443-3c4e7c3d115317eabbaad4b6bbfc4995.jpg" alt="Trần Minh Tuấn (Brays)" />
-            <span class="status-dot" title="Đang hoạt động"></span>
-          </div>
-          <div>
-            <div class="hero-pill">
-              <i class="ri-sparkling-2-fill"></i>
-              <span>Brays Ecosystem • Nghĩ ra là code</span>
-            </div>
-            <h1 class="hero-title">Trần Minh Tuấn (Brays)</h1>
-            <p class="hero-sub">Indie Game, AI Systems &amp; Full-stack Builder tại Việt Nam. Xây dựng đồng bộ từ game 3D, công cụ AI, web học tập đến hệ thống bot tự động 24/7.</p>
-          </div>
+  <main>
+    <section id="top">
+      <div class="hero-sites" aria-hidden="true">
+        <div class="hero-site hero-site-main"><img src="./art/sites/portfolio-3d.webp" alt=""></div>
+        <div class="hero-site hero-site-shop"><img src="./art/sites/shopbybrays.webp" alt=""></div>
+        <div class="hero-site hero-site-tsa"><img src="./art/sites/tsa-studio.webp" alt=""></div>
+      </div>
+      <div class="wrap intro">
+        <div class="profile">
+          <img src="https://i.postimg.cc/ydDPJG36/1772770755743-215405081644931365-408525348754147443-3c4e7c3d115317eabbaad4b6bbfc4995.jpg" alt="" width="36" height="36" onerror="this.hidden=true">
+          Trần Minh Tuấn <i class="ri-sparkling-2-fill" aria-hidden="true"></i>
         </div>
-
-        <div class="hero-quote">
-          <i class="ri-terminal-box-line" style="color: var(--accent);"></i>
-          <span id="quoteText">“Đừng để ý tưởng nằm trên giấy — đóng gói thành sản phẩm chạy thật.”</span>
+        <h1 aria-label="Brays">
+          <svg viewBox="0 0 50 12" fill="currentColor" aria-hidden="true" fill-rule="evenodd" shape-rendering="crispEdges">
+            <path d="M0 0h7v1h1v3H7v1h1v4H7v1H0zM2 2v2h4V2zM2 6v2h4V6z"/>
+            <path d="M10 3h2v1h1V3h4v2h-4v1h-1v4h-2z"/>
+            <path d="M19 3h6v1h1v6h-7V9h-1V6h1V5h5V4h-5zM20 7v1h4V7z"/>
+            <path d="M28 3h2v5h4V3h2v8h-1v1h-7v-2h6V9h-5V8h-1z"/>
+            <path d="M39 3h6v2h-5v1h5v1h1v2h-1v1h-7V8h6V7h-5V6h-1V4h1z"/>
+            <path fill="#56f3ed" d="M48 8h2v2h-2z"/>
+          </svg>
+        </h1>
+        <p>Mình làm game indie, phát triển ứng dụng web và xây công cụ AI tại Việt Nam.</p>
+        <div class="actions">
+          <a class="btn-primary" href="#ecosystem">Khám phá dự án <i class="ri-arrow-down-line"></i></a>
+          <a class="btn-glass" href="https://zalo.me/0976976627" target="_blank" rel="noopener noreferrer"><i class="ri-chat-3-line"></i> Nhắn Zalo</a>
         </div>
+        <div class="quick">
+          <a href="https://github.com/mt11022009mt-lab" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i>GitHub</a>
+          <a href="https://mtuanxbrays.itch.io/" target="_blank" rel="noopener noreferrer"><i class="ri-gamepad-fill"></i>itch.io</a>
+          <a href="https://shopbybrays.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="ri-store-2-line"></i>ShopByBrays</a>
+        </div>
+      </div>
+    </section>
 
-        <div class="hero-cta-row">
-          <a href="#ecosystem" class="btn-primary">
-            <i class="ri-apps-2-line"></i>
-            <span>Xem toàn bộ hệ sinh thái</span>
-          </a>
-          <a href="https://shopbybrays.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-glass">
-            <i class="ri-store-3-line" style="color: var(--accent-warm);"></i>
-            <span>ShopByBrays (BR-34)</span>
-          </a>
-          <a href="https://zalo.me/0976976627" target="_blank" rel="noopener noreferrer" class="btn-glass">
-            <i class="ri-chat-3-line" style="color: var(--accent);"></i>
-            <span>Nhắn Zalo</span>
-          </a>
+    <section id="ecosystem" class="wrap">
+      <div class="section-head">
+        <h2>Kho dự án <span id="resultCount" aria-live="polite"></span></h2>
+        <label class="search"><i class="ri-search-line"></i><input id="searchInput" type="search" placeholder="Tìm dự án, công nghệ…" aria-label="Tìm dự án, công nghệ" aria-keyshortcuts="/"><kbd>/</kbd></label>
+      </div>
+      <div id="filterPills" role="group" aria-label="Lọc danh mục dự án"></div>
+      <div id="ecoGrid"></div>
+    </section>
+
+    <!-- Direct Contact Hub -->
+    <section id="contact" class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Liên hệ với mình</h2>
+          <p class="section-desc">Trao đổi hợp tác, thuê/mua bản quyền công cụ, nâng cấp tài khoản hoặc hỗ trợ kỹ thuật.</p>
         </div>
       </div>
 
-      <div class="hero-side">
-        <div class="stats-bento liquid-glass">
-          <div class="stat-tile">
-            <div class="stat-val">23 <small>sản phẩm</small></div>
-            <div class="stat-label">Toàn bộ hệ sinh thái Brays</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-val">4 <small>tựa game</small></div>
-            <div class="stat-label">Godot 3D, Three.js &amp; HTML5</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-val">5 <small>bot 24/7</small></div>
-            <div class="stat-label">Zalo, Telegram &amp; TikTok</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-val">6+ <small>web live</small></div>
-            <div class="stat-label">Vercel, Cloudflare &amp; Render</div>
-          </div>
-        </div>
-
-        <div class="social-dock liquid-glass">
-          <div class="social-dock-title">
-            <span>Cổng kết nối chính thức</span>
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent);">@mtuanxbrays</span>
-          </div>
           <div class="social-grid">
             <a class="social-pill" href="https://zalo.me/0976976627" target="_blank" rel="noopener noreferrer">
               <i class="ri-chat-smile-3-fill" style="color:#0ea5e9;"></i><span>Zalo 0976976627</span>
@@ -1001,40 +475,6 @@
               <i class="ri-facebook-circle-fill" style="color:#3b82f6;"></i><span>Facebook</span>
             </a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Filter & Search Controls -->
-    <section id="ecosystem">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Danh Mục Hệ Sinh Thái Brays</h2>
-          <p class="section-desc">Chọn nhóm hoặc tìm nhanh để xem chi tiết kiến trúc, đường dẫn live và công cụ hỗ trợ.</p>
-        </div>
-        <span id="resultCount" class="badge badge-app">23 dự án</span>
-      </div>
-
-      <div class="controls-bar liquid-glass">
-        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Lọc danh mục dự án"></div>
-        <div class="search-box">
-          <i class="ri-search-line"></i>
-          <input id="searchInput" type="search" placeholder="Tìm tên dự án, công nghệ..." aria-label="Tìm kiếm dự án" />
-        </div>
-      </div>
-
-      <div id="ecoGrid" class="eco-grid"></div>
-    </section>
-
-    <!-- Direct Contact Hub -->
-    <section id="contact">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Liên Hệ &amp; Hỗ Trợ Trực Tiếp</h2>
-          <p class="section-desc">Trao đổi hợp tác, thuê/mua bản quyền công cụ, nâng cấp tài khoản hoặc hỗ trợ kỹ thuật.</p>
-        </div>
-      </div>
-
       <div class="contact-grid">
         <div class="contact-card liquid-glass">
           <div>
@@ -1088,7 +528,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer liquid-glass">
+    <footer class="footer wrap">
       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center;">
         <span>© 2026 <strong>Hệ Sinh Thái Brays (BR-34)</strong> • Trần Minh Tuấn</span>
         <span style="opacity:0.4;">|</span>
@@ -1096,7 +536,6 @@
       </div>
       <img src="https://visitor-badge.laobi.icu/badge?page_id=br34.shopbybrays.vercel.app&amp;left_text=views&amp;color=0284c7" alt="Lượt truy cập" style="height:20px; border-radius:6px;" loading="lazy" />
     </footer>
-  </div>
 
   <!-- Detail Modal -->
   <div id="detailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeDetailModal()">
@@ -1132,17 +571,6 @@
     </div>
   </div>
 
-  <!-- Floating Mini Audio Player -->
-  <div class="audio-pill liquid-glass">
-    <button id="audioDiscBtn" class="audio-disc" type="button" title="Phát / Tạm dừng nhạc nền" aria-label="Phát hoặc tạm dừng nhạc nền" aria-pressed="false" onclick="toggleAudio()">
-      <i id="audioIcon" class="ri-play-fill"></i>
-    </button>
-    <div style="min-width:0;">
-      <div style="font-size:0.78rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:140px;" id="audioTitle">Chờ Chút (Brays Mix)</div>
-      <div style="font-size:0.69rem; color:var(--ink-muted);" id="audioState">Nhấn để phát nhạc nền</div>
-    </div>
-  </div>
-
   <audio id="bgAudio" preload="none" loop>
     <source src="./cho-chut.mp3" type="audio/mpeg" />
     <source src="./downloads/audio.mp3" type="audio/mpeg" />
@@ -1152,11 +580,11 @@
     const CATEGORIES = [
       { id: 'all', label: 'Tất cả', icon: 'ri-apps-2-line' },
       { id: 'ai', label: 'AI & Dịch vụ', icon: 'ri-cpu-line' },
-      { id: 'game', label: 'Game 3D & Web', icon: 'ri-gamepad-line' },
-      { id: 'study', label: 'Học tập (TSA)', icon: 'ri-book-open-line' },
-      { id: 'video', label: 'Video Studio', icon: 'ri-film-line' },
+      { id: 'game', label: 'Game', icon: 'ri-gamepad-line' },
+      { id: 'study', label: 'Học tập', icon: 'ri-book-open-line' },
+      { id: 'video', label: 'Video', icon: 'ri-film-line' },
       { id: 'bot', label: 'Bot 24/7', icon: 'ri-robot-2-line' },
-      { id: 'web', label: 'Web & Quà tặng', icon: 'ri-sparkling-line' }
+      { id: 'web', label: 'Web & Tiện ích', icon: 'ri-sparkling-line' }
     ];
 
     const ECOSYSTEM = [
@@ -1589,14 +1017,23 @@
       }
     ];
 
-    const QUOTES = [
-      '“Đừng để ý tưởng nằm trên giấy — đóng gói thành sản phẩm chạy thật.”',
-      '“Nghĩ ra là code, làm thật, ship thật — từ Game 3D tới AI & Bot 24/7.”',
-      '“Một hệ sinh thái gọn gàng: sản phẩm nào cũng phục vụ đúng một bài toán thật.”'
+    const projectCovers = {
+      'brays-gateway':'brays-gateway', 'shopbybrays':'shopbybrays',
+      'khung-long-chay':'khung-long-chay', 'tsa-studio':'tsa-studio',
+      'portfolio-3d':'portfolio-3d', 'noel-gift':'noel-gift'
+    };
+    const featured = new Map([
+      ['truong-hoc-nua-dem', { position: '0%', title: 'Trường Học Nửa Đêm', description: 'Trốn trong ngôi trường Việt Nam thập niên 90, nín thở và tìm cách sống sót đến 6 giờ sáng.' }],
+      ['ai-by-brays', { position: '50%', title: 'AI by Brays', description: 'Dùng OpenAI, Gemini và Claude trong một ứng dụng desktop. Kết nối với Cursor, VS Code hoặc n8n.' }],
+      ['castaway-sim', { position: '100%', title: 'Castaway Sim', description: 'Sinh tồn trên đảo hoang. Tự nhóm lửa, lọc nước và chế tạo dụng cụ ngay trong trình duyệt.' }]
+    ]);
+    const orderedProjects = [
+      ...Array.from(featured.keys(), id => ECOSYSTEM.find(item => item.id === id)).filter(Boolean),
+      ...ECOSYSTEM.filter(item => !featured.has(item.id))
     ];
-
+    const searchInput = document.getElementById('searchInput');
+    const filters = document.getElementById('filterPills');
     let activeCat = 'all';
-    let searchTerm = '';
     let lastFocusedEl = null;
 
     function escapeHtml(str) {
@@ -1620,23 +1057,6 @@
       try { localStorage.setItem(key, val); } catch (_) {}
     }
 
-    function renderFilters() {
-      const container = document.getElementById('filterPills');
-      container.innerHTML = CATEGORIES.map(c => {
-        const count = c.id === 'all' ? ECOSYSTEM.length : ECOSYSTEM.filter(x => x.cat === c.id).length;
-        const selected = activeCat === c.id;
-        return `<button type="button" role="tab" aria-selected="${selected ? 'true' : 'false'}" class="filter-btn ${selected ? 'active' : ''}" onclick="setCat('${escapeHtml(c.id)}')">
-          <i class="${escapeHtml(c.icon)}"></i><span>${escapeHtml(c.label)} (${count})</span>
-        </button>`;
-      }).join('');
-    }
-
-    function setCat(id) {
-      activeCat = id;
-      renderFilters();
-      renderGrid();
-    }
-
     function badgeClass(type) {
       if (type === 'live') return 'badge-live';
       if (type === 'dev') return 'badge-dev';
@@ -1644,59 +1064,87 @@
       return 'badge-app';
     }
 
-    function renderGrid() {
-      const q = searchTerm.trim().toLowerCase();
-      const items = ECOSYSTEM.filter(item => {
-        const matchCat = activeCat === 'all' || item.cat === activeCat;
-        if (!matchCat) return false;
-        if (!q) return true;
-        return (
-          item.title.toLowerCase().includes(q) ||
-          item.summary.toLowerCase().includes(q) ||
-          item.catLabel.toLowerCase().includes(q) ||
-          item.bullets.some(b => b.toLowerCase().includes(q))
-        );
+    function normalizeText(value) {
+      return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    }
+
+    function renderFilters() {
+      filters.innerHTML = CATEGORIES.map(c => {
+        const count = ECOSYSTEM.filter(item => c.id === 'all' || item.cat === c.id).length;
+        return `<button type="button" class="filter-btn" data-category="${c.id}" aria-controls="ecoGrid" aria-label="${escapeHtml(c.label)}, ${count} dự án" title="${count} dự án">
+          <i class="${c.icon}" aria-hidden="true"></i><span>${escapeHtml(c.label).replace(/ (&amp; .*|24\/7)$/, '<span class="long-label"> $1</span>')}</span>
+        </button>`;
+      }).join('');
+      filters.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (button) setCat(button.dataset.category);
       });
+    }
 
-      document.getElementById('resultCount').textContent = `${items.length} dự án`;
+    function setCat(id) {
+      activeCat = id;
+      for (const button of filters.children) {
+        const active = button.dataset.category === id;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active);
+      }
+      renderGrid();
+    }
+
+    function clearFilters() {
+      searchInput.value = '';
+      setCat('all');
+      searchInput.focus();
+    }
+
+    function renderGrid() {
+      const terms = normalizeText(searchInput.value.trim()).split(/\s+/);
+      const items = orderedProjects.filter(item => {
+        if (activeCat !== 'all' && item.cat !== activeCat) return false;
+        const text = normalizeText([item.title, item.summary, item.catLabel, item.badge,
+          featured.get(item.id)?.description, ...item.bullets].join(' '));
+        return terms.every(term => text.includes(term));
+      });
+      document.getElementById('resultCount').textContent = items.length;
       const grid = document.getElementById('ecoGrid');
-
       if (!items.length) {
-        grid.innerHTML = `<div class="empty-state liquid-glass">
-          <i class="ri-search-eye-line" style="font-size:1.8rem; color:var(--accent); display:block; margin-bottom:8px;"></i>
-          Không tìm thấy dự án phù hợp với từ khóa “${escapeHtml(searchTerm)}”.
-        </div>`;
+        grid.innerHTML = `<div class="empty-state liquid-glass">Không tìm thấy dự án phù hợp.
+          <button type="button" onclick="clearFilters()">Xóa bộ lọc và từ khóa</button></div>`;
         return;
       }
-
       grid.innerHTML = items.map(item => {
+        const art = featured.get(item.id);
+        const cover = projectCovers[item.id];
         const url = safeUrl(item.ctaUrl);
-        const isExt = url.startsWith('http');
-        const dlAttr = url.endsWith('.zip') || url.endsWith('.py') ? ' download' : '';
-        return `
-        <article class="eco-card liquid-glass">
-          <div>
+        const external = url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : '';
+        const download = /\.(zip|py)$/.test(url) ? 'download' : '';
+        return `<article class="eco-card liquid-glass">
+          <div class="project-cover ${cover ? 'has-shot' : 'no-shot'}">
+            ${cover ? `<img src="./art/sites/${cover}.webp" alt="Giao diện ${escapeHtml(item.title)}" loading="lazy" width="1200" height="700"><span class="cover-kind">Xem giao diện</span>` :
+              `<div class="cover-type cover-${escapeHtml(item.cat)}">
+                <i class="${escapeHtml(item.icon)}" aria-hidden="true"></i>
+                <span>${escapeHtml(art?.title ?? item.title)}</span>
+                <small>${escapeHtml(item.catLabel)}</small>
+              </div>`}
+          </div>
+          <div class="card-body">
             <div class="eco-card-top">
-              <div class="eco-icon" style="${escapeHtml(item.iconStyle)}"><i class="${escapeHtml(item.icon)}"></i></div>
+              ${art ? `<span class="eco-cat"><i class="${item.icon}"></i>${escapeHtml(item.catLabel)}</span>`
+                    : `<span class="eco-icon" style="${escapeHtml(item.iconStyle)}"><i class="${item.icon}"></i></span>`}
               <span class="badge ${badgeClass(item.badgeType)}">${escapeHtml(item.badge)}</span>
             </div>
-            <div class="eco-cat" style="margin-top:12px;">${escapeHtml(item.catLabel)}</div>
-            <h3 class="eco-title">${escapeHtml(item.title)}</h3>
-            <p class="eco-summary">${escapeHtml(item.summary)}</p>
-            <ul class="eco-bullets">
-              ${item.bullets.slice(0, 2).map(b => `<li><i class="ri-check-line"></i><span>${escapeHtml(b)}</span></li>`).join('')}
-            </ul>
+            ${art ? '' : `<div class="eco-cat">${escapeHtml(item.catLabel)}</div>`}
+            <h3>${escapeHtml(art?.title ?? item.title)}</h3>
+            <p class="eco-summary">${escapeHtml(art?.description ?? item.summary)}</p>
+            <div class="eco-actions">
+              <button type="button" class="card-btn" onclick="openDetailModal('${item.id}')" aria-label="Chi tiết ${escapeHtml(item.title)}">Chi tiết</button>
+              <a class="card-btn primary" href="${escapeHtml(url)}" ${external} ${download}>
+                ${escapeHtml(item.ctaText)} <i class="${download ? 'ri-download-line' : 'ri-arrow-right-up-line'}"></i>
+              </a>
+            </div>
           </div>
-          <div class="eco-actions">
-            <button type="button" class="card-btn" onclick="openDetailModal('${escapeHtml(item.id)}')">
-              <i class="ri-information-line"></i><span>Chi tiết</span>
-            </button>
-            <a class="card-btn primary" href="${escapeHtml(url)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''}${dlAttr}>
-              <span>${escapeHtml(item.ctaText)}</span><i class="ri-arrow-right-up-line"></i>
-            </a>
-          </div>
-        </article>
-      `}).join('');
+        </article>`;
+      }).join('');
     }
 
     function openDetailModal(id) {
@@ -1755,7 +1203,7 @@
     function applyTheme(isLight) {
       document.documentElement.classList.toggle('light', isLight);
       document.documentElement.classList.toggle('dark', !isLight);
-      document.getElementById('themeIcon').className = isLight ? 'ri-sun-line' : 'ri-moon-clear-line';
+      document.getElementById('themeIcon').className = isLight ? 'ri-moon-clear-line' : 'ri-sun-line';
       document.getElementById('themeBtn').setAttribute('aria-pressed', isLight ? 'true' : 'false');
       safeSetStorage('brays_theme', isLight ? 'light' : 'dark');
     }
@@ -1763,57 +1211,70 @@
       applyTheme(!document.documentElement.classList.contains('light'));
     }
 
-    // Audio player
     const audioEl = document.getElementById('bgAudio');
-    function updateAudioUI(playing) {
-      const disc = document.getElementById('audioDiscBtn');
-      const icon = document.getElementById('audioIcon');
-      const state = document.getElementById('audioState');
-      const topBtn = document.getElementById('musicTopBtn');
-      disc.classList.toggle('spinning', playing);
-      disc.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      topBtn.classList.toggle('playing', playing);
-      topBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      icon.className = playing ? 'ri-pause-fill' : 'ri-play-fill';
-      state.textContent = playing ? 'Đang phát nhạc nền...' : 'Đã tạm dừng';
+    const audioState = document.getElementById('audioState');
+    function updateAudioUI() {
+      const playing = !audioEl.paused;
+      const button = document.getElementById('musicTopBtn');
+      button.classList.toggle('playing', playing);
+      button.setAttribute('aria-pressed', playing);
+      document.getElementById('audioIcon').className = playing ? 'ri-pause-fill' : 'ri-play-fill';
     }
+    audioEl.addEventListener('play', updateAudioUI);
+    audioEl.addEventListener('pause', updateAudioUI);
     function toggleAudio() {
-      if (audioEl.paused) {
-        audioEl.play().then(() => updateAudioUI(true)).catch(() => {
-          document.getElementById('audioState').textContent = 'Trình duyệt chặn autoplay, bấm lại';
-        });
-      } else {
-        audioEl.pause();
-        updateAudioUI(false);
-      }
+      audioState.textContent = '';
+      if (!audioEl.paused) return audioEl.pause();
+      audioEl.play().catch(() => {
+        audioState.textContent = 'Chưa phát được nhạc. Bạn thử lại nhé.';
+        setTimeout(() => { audioState.textContent = ''; }, 4000);
+      });
     }
 
-    // Clock & rotating quotes
+    const navLinks = document.querySelectorAll('nav a');
+    function updateNav() {
+      const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atBottom ? '#contact' : [...navLinks].reverse().find(link =>
+        document.querySelector(link.hash).getBoundingClientRect().top <= 110)?.hash || '#top';
+      for (const link of navLinks) {
+        if (link.hash === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    const clock = document.getElementById('clockText');
     function tickClock() {
-      const now = new Date();
-      document.getElementById('clockText').textContent = now.toLocaleTimeString('vi-VN', { hour12: false });
+      clock.textContent = new Date().toLocaleTimeString('vi-VN', { hour12: false });
     }
-    let quoteIdx = 0;
-    setInterval(() => {
-      quoteIdx = (quoteIdx + 1) % QUOTES.length;
-      document.getElementById('quoteText').textContent = QUOTES[quoteIdx];
-    }, 6500);
-
-    document.getElementById('searchInput').addEventListener('input', e => {
-      searchTerm = e.target.value;
-      renderGrid();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        closeDetailModal();
-        closeQrModal();
+    searchInput.addEventListener('input', renderGrid);
+    document.addEventListener('keydown', event => {
+      const modal = document.querySelector('.modal-overlay.open');
+      if (!modal) {
+        if (event.key === '/' && !event.ctrlKey && !event.altKey && !event.metaKey && event.target !== searchInput) {
+          event.preventDefault();
+          searchInput.focus();
+        }
+        return;
+      }
+      if (event.key === 'Escape') {
+        if (modal.id === 'qrModal') closeQrModal();
+        else closeDetailModal();
+      } else if (event.key === 'Tab') {
+        const stops = [...modal.querySelectorAll('button, a[href]')];
+        const first = stops[0], last = stops[stops.length - 1];
+        if (event.shiftKey && (event.target === first || event.target.matches('.modal-box'))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && event.target === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     });
-
-    // Init
     applyTheme(safeGetStorage('brays_theme') === 'light');
     renderFilters();
-    renderGrid();
+    setCat('all');
+    updateNav();
+    window.addEventListener('scroll', updateNav, { passive: true });
     tickClock();
     setInterval(tickClock, 1000);
   </script>
