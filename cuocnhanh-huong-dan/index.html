@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Hướng dẫn sử dụng Cuốc Nhanh | Từ tin nhắn Zalo đến cuốc xe đầu tiên</title>
+  <meta name="description" content="Hướng dẫn đầy đủ cách kết nối nhóm Zalo, tạo tuyến lọc, lọc loại xe, bật AUTO bổ cuốc, dẫn đường Google Maps, ghi sổ thu và dùng link giới thiệu trên Cuốc Nhanh." />
+  <link rel="shortcut icon" href="https://i.postimg.cc/ydDPJG36/1772770755743-215405081644931365-4085253433443146747-o.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: rgba(18, 27, 46, 0.78);
+      --surface-2: rgba(255, 255, 255, 0.055);
+      --border: rgba(148, 163, 184, 0.18);
+      --ink: #eef2f9;
+      --ink-soft: #9fb0c9;
+      --accent: #38bdf8;
+      --accent-2: #0ea5e9;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --shadow: 0 18px 50px rgba(2, 6, 23, 0.45);
+    }
+    html.light {
+      --bg: #f4f7fb;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-2: rgba(15, 23, 42, 0.045);
+      --border: rgba(15, 23, 42, 0.11);
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --accent: #0284c7;
+      --accent-2: #0369a1;
+      --ok: #059669;
+      --warn: #b45309;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(700px 420px at 5% 15%, rgba(52, 211, 153, 0.1), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0ea5e9, #34d399);
+      color: #fff;
+      font-size: 18px;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
+    }
+    .brand small {
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--ink-soft);
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn, .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .icon-btn { width: 38px; height: 38px; justify-content: center; font-size: 17px; }
+    .pill-btn { padding: 9px 14px; }
+    .pill-btn.primary {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(14, 165, 233, 0.3);
+    }
+    .icon-btn:hover, .pill-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 18px 72px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 34px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+    .hero p { color: var(--ink-soft); font-size: 15.5px; max-width: 60ch; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      align-items: center;
+    }
+    .hero-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hero-stat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .hero-stat-row i { color: var(--ok); font-size: 18px; flex: none; }
+    .hero-stat-row b { color: var(--ink); }
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .toc {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .toc strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+    .toc ol { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .toc a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .toc a:hover, .toc a.active {
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    article { display: flex; flex-direction: column; gap: 22px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 28px;
+      scroll-margin-top: 88px;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 i { color: var(--accent); font-size: 22px; }
+    h3 { font-size: 16px; margin: 18px 0 8px; }
+    p + p { margin-top: 10px; }
+    p, li, dd { color: var(--ink-soft); font-size: 15px; }
+    b, strong { color: var(--ink); }
+    ol.steps {
+      margin: 14px 0 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    dl { display: grid; gap: 10px; margin-top: 14px; }
+    dt {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+    dd {
+      padding: 0 0 10px 14px;
+      border-left: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    .callout {
+      margin-top: 16px;
+      padding: 15px 17px;
+      border-radius: 15px;
+      background: color-mix(in srgb, var(--accent) 9%, var(--surface-2));
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+    .callout.ok {
+      background: color-mix(in srgb, var(--ok) 9%, var(--surface-2));
+      border-color: color-mix(in srgb, var(--ok) 28%, transparent);
+    }
+    .callout h3 { margin: 0 0 6px; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
+    .practice {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+    }
+    .practice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .practice-head span {
+      color: var(--ok);
+      font-weight: 600;
+      font-size: 11.5px;
+      background: color-mix(in srgb, var(--ok) 14%, transparent);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .practice-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .practice-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+    .practice-line strong { font-size: 17px; color: var(--ok); text-align: right; }
+    .practice-line strong small { display: block; font-size: 11.5px; color: var(--ink-soft); font-weight: 500; }
+    .practice-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .practice-raw {
+      font-size: 13px;
+      color: var(--ink-soft);
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+    .practice-hint { margin-top: 10px; font-size: 13.5px; color: var(--ink-soft); }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: var(--surface-2);
+    }
+    details + details { margin-top: 10px; }
+    summary {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    details p { margin-top: 8px; }
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 18px 42px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 24px 20px; }
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .toc ol { flex-direction: row; flex-wrap: wrap; }
+      section { padding: 20px 18px; }
+      .brand small { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark"><i class="ri-taxi-line"></i></span>
+        <span>Cuốc Nhanh</span>
+        <small>Sổ tay tài xế</small>
+      </a>
+      <div class="top-actions">
+        <a class="pill-btn" href="../"><i class="ri-arrow-left-line"></i> Về Bio</a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Đổi giao diện sáng tối"><i class="ri-sun-line" id="themeIcon"></i></button>
+        <a class="pill-btn primary" href="https://cuocnhanh.io.vn/" target="_blank" rel="noopener noreferrer">Mở ứng dụng <i class="ri-arrow-right-up-line"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <div class="kicker"><i class="ri-book-open-line"></i> Hướng dẫn sử dụng</div>
+        <h1>Từ tin nhắn Zalo đến cuốc xe đầu tiên</h1>
+        <p>Cuốc Nhanh tự động đọc tin cuốc từ các nhóm Zalo bạn chọn, lọc đúng tuyến, đúng loại xe, gửi tin nhận cuốc siêu nhanh và ghi lại doanh thu. Xem nhanh hướng dẫn bên dưới để chạy mượt ngay từ ca đầu.</p>
+        <div class="hero-meta">
+          <a class="pill-btn primary" href="https://cuocnhanh.io.vn/" target="_blank" rel="noopener noreferrer"><i class="ri-rocket-2-line"></i> Vào Cuốc Nhanh</a>
+          <a class="pill-btn" href="#nhom"><i class="ri-play-circle-line"></i> Bắt đầu đọc</a>
+          <span style="font-size:13px; color:var(--ink-soft);"><i class="ri-time-line"></i> 5 phút đọc</span>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-row"><i class="ri-check-double-line"></i><span><b>1.</b> Quét QR Zalo &amp; bật nhóm muốn nghe</span></div>
+        <div class="hero-stat-row"><i class="ri-check-double-line"></i><span><b>2.</b> Tạo tuyến lọc điểm đón, giá &amp; loại xe</span></div>
+        <div class="hero-stat-row"><i class="ri-check-double-line"></i><span><b>3.</b> Bật AUTO bổ cuốc đúng đường</span></div>
+        <div class="hero-stat-row"><i class="ri-check-double-line"></i><span><b>4.</b> Dẫn đường Google Maps &amp; ghi sổ thu</span></div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Mục lục">
+        <strong>Trong bài này</strong>
+        <ol id="tocList">
+          <li><a href="#nhom">1. Kết nối nhóm Zalo</a></li>
+          <li><a href="#cuoc">2. Đọc thẻ và bổ cuốc</a></li>
+          <li><a href="#tuyen">3. Tạo tuyến &amp; lọc loại xe</a></li>
+          <li><a href="#auto">4. Bật và tạm dừng AUTO</a></li>
+          <li><a href="#doanh-thu">5. Dẫn đường và sổ thu</a></li>
+          <li><a href="#gioi-thieu">6. Link giới thiệu bạn bè</a></li>
+          <li><a href="#ca-nhan">7. Cài đặt ca chạy</a></li>
+          <li><a href="#hoi-dap">8. Câu hỏi thường gặp</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <section id="nhom">
+          <h2><i class="ri-team-line"></i> Kết nối nhóm Zalo</h2>
+          <p>Cuốc Nhanh đọc tin từ đúng các nhóm Zalo bạn bật và xếp mỗi chuyến thành một thẻ gọn gàng. Để bắt đầu, hãy chọn nhóm bạn thường nhận cuốc nhất.</p>
+          <ol class="steps">
+            <li><b>Đăng nhập bằng QR:</b> Mở <b>https://cuocnhanh.io.vn</b>, dùng app Zalo trên điện thoại quét mã QR và bấm xác nhận. Nếu mã hết hạn, bấm <b>Tạo lại mã QR</b>.</li>
+            <li><b>Chọn nhóm nghe tin:</b> Vào tab <b>Nhóm</b>, bấm <b>Làm mới</b> để đồng bộ danh sách, tìm tên nhóm rồi gạt công tắc bật lên.</li>
+            <li><b>Kiểm tra trạng thái:</b> Quay lại tab <b>Cuốc</b>. Khi thấy dòng <i>“Đang nghe X nhóm Zalo”</i> là đã sẵn sàng nhận tin mới.</li>
+          </ol>
+        </section>
+
+        <section id="cuoc">
+          <h2><i class="ri-route-line"></i> Đọc thẻ và gửi tin nhận cuốc</h2>
+          <p>Trên mỗi thẻ cuốc, bên trái là <b>điểm đón → điểm trả</b>, bên phải là <b>giá</b> và <b>giờ đón</b>. Chạm <b>Tin gốc</b> để xem lại nguyên văn tin người đăng (nhất là các cuốc gắn nhãn <b>Cần kiểm tra</b>).</p>
+          <p>Với cuốc hợp đường, bấm <b>Bổ</b> để gửi lời nhận thẳng vào nhóm Zalo. Cuốc sẽ chuyển sang mục <b>Đang bổ</b> để bạn chờ chủ cuốc chốt chuyến.</p>
+
+          <div class="practice">
+            <div class="practice-head">
+              <strong>Thử bấm 1 cuốc mẫu</strong>
+              <span>Không gửi tin Zalo thật</span>
+            </div>
+            <div class="practice-card">
+              <div class="practice-line">
+                <span><i class="ri-group-line"></i> Sân bay Nội Bài</span>
+                <span class="practice-status" id="pStatus">Khớp tuyến</span>
+              </div>
+              <div class="practice-line">
+                <div><b>Sảnh T2, Nội Bài</b><br /><span style="color:var(--ink-soft);">Cầu Giấy, Hà Nội</span></div>
+                <strong>250.000đ<small>Đón ngay</small></strong>
+              </div>
+              <div class="practice-line">
+                <button type="button" class="pill-btn" id="pRawBtn">Tin gốc <i class="ri-arrow-down-s-line"></i></button>
+                <button type="button" class="pill-btn primary" id="pActionBtn">Bổ cuốc</button>
+              </div>
+              <div class="practice-raw" id="pRaw" hidden>“Cần xe đón ngay sảnh T2 Nội Bài về Cầu Giấy, 250k. Ai gần nhận giúp.”</div>
+            </div>
+            <p class="practice-hint" id="pHint">Bạn đang ở nhà ga T2. Mở Tin gốc kiểm tra điểm hẹn, rồi bấm Bổ để thử quy trình nhận cuốc.</p>
+          </div>
+        </section>
+
+        <section id="tuyen">
+          <h2><i class="ri-filter-3-line"></i> Tạo tuyến lọc &amp; lọc loại xe</h2>
+          <p>Vào tab <b>Tuyến → Thêm tuyến</b>, đặt tên dễ nhớ rồi chọn một trong bốn kiểu lọc phù hợp với cách chạy của bạn:</p>
+          <dl>
+            <dt>Quanh tôi (GPS)</dt>
+            <dd>Hợp khi xe đang di chuyển. Vào <b>Cá nhân → Vị trí theo xe → Bật GPS</b> rồi chọn bán kính đón. Đứng chờ cố định thì có thể tìm và ghim tay vị trí.</dd>
+            <dt>Theo địa danh</dt>
+            <dd>Hợp cho điểm đón cố định như sân bay, bến xe, KCN. Gõ tên địa điểm, chọn đúng gợi ý rồi đặt bán kính.</dd>
+            <dt>Theo quận Hà Nội</dt>
+            <dd>Chọn từng quận muốn đón hoặc bật <b>Chỉ lấy nội thành HN</b>.</dd>
+            <dt>Dọc đường (A → B)</dt>
+            <dd>Đặt điểm đi A (hoặc GPS hiện tại), đích B và số km chấp nhận đi vòng để gom khách cùng chiều.</dd>
+          </dl>
+          <div class="callout">
+            <h3><i class="ri-car-line"></i> Lọc đúng loại xe &amp; số chỗ</h3>
+            <p>Cả ở danh sách <b>Cuốc</b> lẫn khi tạo <b>Tuyến</b> đều có bộ lọc loại xe: <b>4–5 chỗ, 7 chỗ, 16 chỗ, Xe điện (VF), Gầm cao / SUV, Bán tải, Limo / Carnival</b> — tự nhận diện cả từ viết tắt trong nhóm như <i>vf5/6/7/8/9, x16, xe điện, gầm cao</i>.</p>
+          </div>
+        </section>
+
+        <section id="auto">
+          <h2><i class="ri-flashlight-line"></i> Bật và tạm dừng AUTO</h2>
+          <p>Sau khi kiểm tra mục <b>Khớp tuyến</b> thấy đã lọc đúng cuốc mong muốn, bạn có thể bật <b>AUTO</b> để máy chủ tự động gửi tin nhận cuốc ngay khi có tin mới.</p>
+          <ol class="steps">
+            <li>Vào <b>Cá nhân → Cách trả lời khi bổ cuốc</b>, chọn mẫu như <code>@{ten} em nhận nhé</code>, kiểm tra bản xem trước rồi bấm <b>Lưu mẫu trả lời</b>.</li>
+            <li>Mở tab <b>Tuyến</b>, bật công tắc <b>Auto</b> ở tuyến bạn muốn chạy.</li>
+            <li>Về tab <b>Cuốc</b> kiểm tra trạng thái AUTO ở đầu trang. Khi nghỉ hoặc đã nhận khách, chạm để chuyển sang <b>AUTO tạm dừng</b>.</li>
+          </ol>
+          <div class="callout ok">
+            <h3><i class="ri-shield-check-line"></i> An toàn khi đang chở khách</h3>
+            <p>Khi đã gửi nhận 1 cuốc, AUTO sẽ tạm chờ bạn xử lý. Sau 15 phút chưa đóng cuốc, app sẽ nhắc để bạn bấm <b>Hoàn thành</b> hoặc <b>Huỷ cuốc</b>.</p>
+          </div>
+        </section>
+
+        <section id="doanh-thu">
+          <h2><i class="ri-map-pin-line"></i> Dẫn đường và ghi sổ thu</h2>
+          <p>Khi chủ cuốc đồng ý giao chuyến, vào <b>Đang bổ → Chủ cuốc chốt</b>. Bấm <b>Dẫn đường đón</b> hoặc <b>Dẫn đường trả</b> để mở thẳng tuyến đường trên <b>Google Maps</b> và chỉ cần ấn bắt đầu đi.</p>
+          <p>Cuối chuyến bấm <b>Đã hoàn thành</b> (có thể nhập thêm <b>phí cầu đường / chờ khách</b> và ghi chú). Toàn bộ sẽ tự cộng vào <b>Cá nhân → Sổ thu</b> (theo hôm nay, 7 ngày và tháng).</p>
+        </section>
+
+        <section id="gioi-thieu">
+          <h2><i class="ri-gift-line"></i> Link giới thiệu bạn bè</h2>
+          <p>Trong tab <b>Cá nhân → Link giới thiệu bạn bè</b>, bấm <b>Copy link</b> hoặc <b>Chia sẻ</b> gửi cho anh em tài xế. Hệ thống lưu mã giới thiệu trong <b>30 ngày</b> trên máy người được mời.</p>
+          <p><b>Quy tắc tính lượt:</b> Chỉ tính <b>1 lượt hợp lệ</b> khi người được mời dùng link đó và <b>mua gói trả phí thành công</b> (đăng ký hoặc dùng thử sẽ hiển thị ở mục <i>Chờ mua gói</i>). Gia hạn lần sau của cùng người đó vẫn tính 1 lượt nhưng cộng thêm vào <i>Tổng đơn</i>.</p>
+        </section>
+
+        <section id="ca-nhan">
+          <h2><i class="ri-settings-3-line"></i> Cài đặt cho ca chạy mượt hơn</h2>
+          <p>Trong <b>Cá nhân</b>, bạn có thể đổi giao diện <b>Sáng / Tối / Theo máy</b>, chọn 3 màu nhấn, chỉnh cỡ chữ, bật <b>Chế độ lái xe 1 tay</b> (biểu tượng ô tô trên đầu trang <b>Cuốc</b>), bật <b>Đọc cuốc thành tiếng</b> và <b>Thông báo nền</b>.</p>
+          <p>Trên iPhone: bấm <b>Chia sẻ → Thêm vào Màn hình chính</b> để dùng như app riêng và nhận thông báo ổn định hơn.</p>
+        </section>
+
+        <section id="hoi-dap">
+          <h2><i class="ri-question-line"></i> Câu hỏi thường gặp</h2>
+          <details>
+            <summary>Đã bật nhóm mà chưa thấy cuốc mới?</summary>
+            <p>Kiểm tra bộ lọc đang để <b>Tất cả</b> và <b>Tất cả loại cuốc / xe</b>, kiểm tra công tắc <b>Nghe nhóm</b> trong Cá nhân và trạng thái kết nối Zalo.</p>
+          </details>
+          <details>
+            <summary>Khớp tuyến rồi mà AUTO chưa gửi?</summary>
+            <p>Kiểm tra công tắc AUTO của tuyến, nút tạm dừng chung, hạn gói dịch vụ, xem có cuốc nào đang ở trạng thái <b>Đang bổ</b> chưa, và xem tin có bị gắn nhãn <b>Cần kiểm tra</b> không.</p>
+          </details>
+          <details>
+            <summary>Không bật được GPS hoặc không tìm thấy khách quanh xe?</summary>
+            <p>Mở lại quyền vị trí cho trình duyệt/app, hoặc gõ tên điểm đứng để <b>ghim vị trí thủ công</b> ngay trong tab <b>Cá nhân → Vị trí theo xe</b>.</p>
+          </details>
+          <details>
+            <summary>Xem hạn gói và gia hạn ở đâu?</summary>
+            <p>Vào tab <b>Cá nhân → Nâng cấp gói</b> để xem hạn sử dụng hiện tại và gia hạn gói qua QR PayOS tự động.</p>
+          </details>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 <strong>Cuốc Nhanh</strong> • Thuộc Hệ Sinh Thái Brays (BR-34)</span>
+    <div style="display:flex; gap:14px;">
+      <a href="../">← Về Bio Brays</a>
+      <a href="https://cuocnhanh.io.vn/" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">Mở Cuốc Nhanh →</a>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeIcon = document.getElementById('themeIcon');
+    function applyTheme(isLight) {
+      root.classList.toggle('light', isLight);
+      root.classList.toggle('dark', !isLight);
+      themeIcon.className = isLight ? 'ri-moon-clear-line' : 'ri-sun-line';
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', isLight ? '#f4f7fb' : '#0b1120');
+      try { localStorage.setItem('brays_theme', isLight ? 'light' : 'dark'); } catch {}
+    }
+    try { applyTheme(localStorage.getItem('brays_theme') === 'light'); } catch { applyTheme(false); }
+    document.getElementById('themeBtn').addEventListener('click', () => applyTheme(!root.classList.contains('light')));
+
+    const pSteps = [
+      ['Khớp tuyến', 'Bổ cuốc', 'Bạn đang ở nhà ga T2. Mở Tin gốc kiểm tra điểm hẹn, rồi bấm Bổ để thử quy trình nhận cuốc.'],
+      ['Đã gửi · Chờ chốt', 'Chủ cuốc chốt', 'Tin nhận cuốc đã gửi. Giả sử người đăng trả lời “Chốt xe anh nhé”, hãy xác nhận bên dưới.'],
+      ['Đã chốt', 'Đã hoàn thành', 'Bạn đã đón khách và trả tại Cầu Giấy. Bấm hoàn thành để kết thúc chuyến.'],
+      ['Hoàn thành', 'Thử lại', 'Sổ thu mẫu vừa cộng 250.000đ. AUTO có thể tiếp tục chạy khi đủ điều kiện.']
+    ];
+    let step = 0;
+    const pStatus = document.getElementById('pStatus');
+    const pActionBtn = document.getElementById('pActionBtn');
+    const pHint = document.getElementById('pHint');
+    const pRawBtn = document.getElementById('pRawBtn');
+    const pRaw = document.getElementById('pRaw');
+    pRawBtn.addEventListener('click', () => { pRaw.hidden = !pRaw.hidden; });
+    pActionBtn.addEventListener('click', () => {
+      step = (step + 1) % pSteps.length;
+      pStatus.textContent = pSteps[step][0];
+      pActionBtn.textContent = pSteps[step][1];
+      pHint.textContent = pSteps[step][2];
+      pRaw.hidden = true;
+    });
+
+    const links = [...document.querySelectorAll('#tocList a')];
+    const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+    function syncToc() {
+      let idx = 0;
+      secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= 140) idx = i; });
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) idx = links.length - 1;
+      links.forEach((a, i) => a.classList.toggle('active', i === idx));
+    }
+    syncToc();
+    window.addEventListener('scroll', syncToc, { passive: true });
+  </script>
+</body>
+</html>

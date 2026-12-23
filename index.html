@@ -190,7 +190,7 @@
     .eco-bullets { list-style: none; }
     .eco-bullets li { display: flex; gap: 10px; margin-bottom: 8px; }
     .eco-bullets i { color: var(--accent); }
-    .eco-actions { margin-top: auto; gap: 10px; justify-content: space-between; border-top: 1px solid var(--border-glass); padding-top: 16px; }
+    .eco-actions { margin-top: auto; gap: 8px 10px; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--border-glass); padding-top: 16px; }
     .card-btn { min-height: 38px; font-size: 13px; gap: 6px; padding: 0 12px; }
     .primary { color: var(--accent); }
     .eco-actions .primary { padding: 0; border: none; background: none; }
@@ -924,6 +924,26 @@
 
       // Web & Utilities
       {
+        id: 'cuocnhanh',
+        cat: 'web',
+        catLabel: 'Điều Phối Cuốc Xe Zalo',
+        title: 'Cuốc Nhanh (Auto Bổ Cuốc Zalo)',
+        badge: 'Live Web',
+        badgeType: 'live',
+        icon: 'ri-taxi-line',
+        iconStyle: 'background: rgba(14,165,233,0.16); color: #38bdf8;',
+        summary: 'Web app PWA dành cho tài xế: tự đọc tin cuốc từ nhóm Zalo, lọc theo tuyến & loại xe, auto bổ cuốc siêu nhanh, dẫn đường Google Maps và ghi sổ thu.',
+        bullets: [
+          'Lọc GPS quanh xe, địa danh, quận Hà Nội, dọc đường A→B và 7 loại xe (4–5, 7, 16 chỗ, VF, SUV, bán tải, Limo)',
+          'AUTO bổ cuốc trực tiếp từ server, chế độ lái xe 1 tay, đọc cuốc thành tiếng và mở thẳng chỉ đường Google Maps',
+          'Quản lý doanh thu, thanh toán QR PayOS tự động và cơ chế link giới thiệu chỉ tính lượt khi mua gói thật'
+        ],
+        ctaText: 'Mở app',
+        ctaUrl: 'https://cuocnhanh.io.vn/',
+        extraUrl: './cuocnhanh-huong-dan/',
+        extraText: 'Hướng dẫn sử dụng'
+      },
+      {
         id: 'portfolio-3d',
         cat: 'web',
         catLabel: '3D Interactive Web',
@@ -1026,6 +1046,7 @@
     };
     const featured = new Map([
       ['truong-hoc-nua-dem', { position: '0%', title: 'Trường Học Nửa Đêm', description: 'Trốn trong ngôi trường Việt Nam thập niên 90, nín thở và tìm cách sống sót đến 6 giờ sáng.' }],
+      ['cuocnhanh', { position: '33%', title: 'Cuốc Nhanh', description: 'Tự đọc cuốc Zalo, lọc đúng tuyến & loại xe, auto bổ cuốc siêu nhanh kèm sổ tay hướng dẫn chi tiết.' }],
       ['ai-by-brays', { position: '50%', title: 'AI by Brays', description: 'Dùng OpenAI, Gemini và Claude trong một ứng dụng desktop. Kết nối với Cursor, VS Code hoặc n8n.' }],
       ['castaway-sim', { position: '100%', title: 'Castaway Sim', description: 'Sinh tồn trên đảo hoang. Tự nhóm lửa, lọc nước và chế tạo dụng cụ ngay trong trình duyệt.' }]
     ]);
@@ -1140,6 +1161,7 @@
             <p class="eco-summary">${escapeHtml(art?.description ?? item.summary)}</p>
             <div class="eco-actions">
               <button type="button" class="card-btn" onclick="openDetailModal('${item.id}')" aria-label="Chi tiết ${escapeHtml(item.title)}">Chi tiết</button>
+              ${item.extraUrl && !/\.(zip|py)$/.test(safeUrl(item.extraUrl)) ? `<a class="card-btn" href="${escapeHtml(safeUrl(item.extraUrl))}">Hướng dẫn</a>` : ''}
               <a class="card-btn primary" href="${escapeHtml(url)}" ${external} ${download}>
                 ${escapeHtml(item.ctaText)} <i class="${download ? 'ri-download-line' : 'ri-arrow-right-up-line'}"></i>
               </a>
@@ -1166,7 +1188,11 @@
       const isExt = url.startsWith('http');
       const dlAttr = url.endsWith('.zip') || url.endsWith('.py') ? ' download' : '';
       const extraBtn = item.extraUrl
-        ? `<a class="btn-glass" href="${escapeHtml(safeUrl(item.extraUrl))}" download><i class="ri-download-2-line"></i><span>${escapeHtml(item.extraText || 'Tải thêm')}</span></a>`
+        ? (() => {
+            const extraHref = safeUrl(item.extraUrl);
+            const isExtraDl = /\.(zip|py)$/.test(extraHref);
+            return `<a class="btn-glass" href="${escapeHtml(extraHref)}"${isExtraDl ? ' download' : ''}><i class="${isExtraDl ? 'ri-download-2-line' : 'ri-book-open-line'}"></i><span>${escapeHtml(item.extraText || 'Tải thêm')}</span></a>`;
+          })()
         : '';
       document.getElementById('modalFooter').innerHTML = `
         <a class="btn-primary" href="${escapeHtml(url)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''}${dlAttr} style="flex:1; justify-content:center;">
