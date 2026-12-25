@@ -366,6 +366,56 @@
     .cover-video { --cover-accent:#ffabc8; background:linear-gradient(135deg,#4b294a,#171329 72%); }
     .cover-bot { --cover-accent:#90e4c8; background:linear-gradient(135deg,#1d494d,#101c2b 72%); }
     .cover-web { --cover-accent:#f8d588; background:linear-gradient(135deg,#4b3d37,#1c1a29 72%); }
+
+    /* Web Templates & UI Styles Showcase */
+    #templates { padding-block: 36px 56px; border-top: 1px solid var(--border-glass); }
+    .tpl-head-sub { font-size: 14px; color: var(--ink-soft); margin-top: 6px; max-width: 58ch; }
+    .tpl-filters { display: flex; gap: 9px; margin: 20px 0 24px; flex-wrap: wrap; }
+    .tpl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .tpl-card { border-radius: 17px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+    .tpl-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .tpl-thumb { aspect-ratio: 16 / 10; position: relative; overflow: hidden; background: #0e162a; border-bottom: 1px solid var(--border-glass); }
+    .tpl-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; transition: transform .35s ease; }
+    .tpl-card:hover .tpl-thumb img { transform: scale(1.03); }
+    .tpl-tag { position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px; background: #061021dd; color: #e8f1ff; border: 1px solid #ffffff24; backdrop-filter: blur(8px); }
+    .tpl-body { padding: 17px 19px 19px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .tpl-title { font: 700 17px/1.35 'Plus Jakarta Sans', sans-serif; letter-spacing: -.02em; }
+    .tpl-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+    .tpl-actions { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-glass); display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .tpl-actions .card-btn { min-height: 36px; font-size: 12.5px; padding: 0 12px; }
+    .tpl-actions .primary { padding: 0; border: none; background: none; }
+    .tpl-actions .primary:hover { text-decoration: underline; }
+
+    /* Pure-CSS style swatches from qiaomu-ui-learn */
+    .swatch-stage { width: 100%; height: 100%; display: grid; place-items: center; padding: 16px; position: relative; overflow: hidden; }
+    .sw-liquid { background: radial-gradient(circle at 20% 20%, #38bdf8, transparent 55%), radial-gradient(circle at 80% 80%, #a855f7, transparent 55%), #0c1228; }
+    .sw-liquid .sw-bar { width: 84%; padding: 12px 14px; border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.34); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 12px 30px rgba(0,0,0,0.3); display: flex; justify-content: space-between; align-items: center; color: #fff; font: 600 12px/1 sans-serif; }
+    .sw-liquid .sw-bar b { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.28); display: inline-block; }
+    .sw-glass { background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 50%, #ec4899 100%); }
+    .sw-glass .sw-pane { width: 78%; height: 72%; border-radius: 14px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); backdrop-filter: blur(14px); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 18px 36px rgba(10,12,40,0.28); color: #fff; }
+    .sw-glass .sw-line { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.55); width: 65%; }
+    .sw-glass .sw-line.sm { width: 40%; opacity: .7; height: 6px; margin-top: 6px; }
+    .sw-glass .sw-pill { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.25); font: 700 10px/1 sans-serif; }
+    .sw-swiss { background: #ffffff; color: #111111; }
+    .sw-swiss .sw-grid { width: 100%; height: 100%; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: 8px; align-items: end; border-top: 3px solid #111; padding-top: 8px; }
+    .sw-swiss .sw-word { font: 800 30px/0.92 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.04em; color: #111; }
+    .sw-swiss .sw-dot { width: 18px; height: 18px; background: #e30613; }
+    .sw-swiss .sw-meta { font: 600 10px/1.3 monospace; color: #444; grid-column: 1 / -1; align-self: start; }
+    .sw-neo { background: #fff7ed; }
+    .sw-neo .sw-box { width: 78%; padding: 14px; background: #ffd500; border: 3px solid #000; box-shadow: 5px 5px 0 #000; color: #000; font: 800 14px/1.2 'Plus Jakarta Sans', sans-serif; }
+    .sw-neo .sw-chip { display: inline-block; margin-top: 8px; padding: 4px 8px; background: #ff5fa2; border: 2px solid #000; font-size: 10px; }
+    .sw-bauhaus { background: #f2eee3; }
+    .sw-bauhaus .sw-art { width: 100%; height: 100%; position: relative; }
+    .sw-bauhaus .bh-c { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: #0057a8; left: 22%; top: 18%; }
+    .sw-bauhaus .bh-s { position: absolute; width: 52px; height: 52px; background: #e3000f; right: 22%; bottom: 16%; }
+    .sw-bauhaus .bh-t { position: absolute; width: 0; height: 0; border-left: 34px solid transparent; border-right: 34px solid transparent; border-bottom: 58px solid #ffd300; left: 40%; top: 24%; }
+    .sw-bauhaus .bh-l { position: absolute; width: 110px; height: 6px; background: #141414; left: 26%; bottom: 32%; transform: rotate(-28deg); }
+    .sw-minimal { background: #fafafa; color: #111; }
+    .sw-minimal .sw-min { width: 82%; border-left: 2px solid #111; padding-left: 14px; }
+    .sw-minimal .sw-min strong { display: block; font: 700 22px/1.1 'Plus Jakarta Sans', sans-serif; letter-spacing: -.04em; }
+    .sw-minimal .sw-min span { display: block; margin-top: 6px; font-size: 11px; color: #666; }
+    @media (max-width: 980px) { .tpl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 650px) { .tpl-grid { grid-template-columns: minmax(0, 1fr); } }
     @media(max-width:740px) {
       #top::before { display:none; }
       .hero-sites { left:0; top:auto; bottom:0; height:46%; background:radial-gradient(ellipse at 50% 45%,#1b3858,transparent 72%); }
@@ -385,6 +435,7 @@
       <nav aria-label="Điều hướng chính">
         <a href="#top" aria-current="location">Trang chủ</a>
         <a href="#ecosystem">Dự án</a>
+        <a href="#templates">Mẫu Web</a>
         <a href="#contact">Liên hệ</a>
       </nav>
       <div class="tools">
@@ -427,6 +478,7 @@
           <a class="btn-glass" href="https://zalo.me/0879792554" target="_blank" rel="noopener noreferrer"><i class="ri-chat-3-line"></i> Nhắn Zalo</a>
         </div>
         <div class="quick">
+          <a href="#templates"><i class="ri-layout-4-line"></i>Mẫu Web</a>
           <a href="https://github.com/mt11022009mt-lab" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i>GitHub</a>
           <a href="https://mtuanxbrays.itch.io/" target="_blank" rel="noopener noreferrer"><i class="ri-gamepad-fill"></i>itch.io</a>
           <a href="https://shopbybrays.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="ri-store-2-line"></i>ShopByBrays</a>
@@ -441,6 +493,17 @@
       </div>
       <div id="filterPills" role="group" aria-label="Lọc danh mục dự án"></div>
       <div id="ecoGrid"></div>
+    </section>
+
+    <section id="templates" class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Mẫu Web &amp; Phong cách UI <span id="tplCount" style="font:600 14px 'Be Vietnam Pro',sans-serif;color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent);border-radius:9px;padding:5px 9px;"></span></h2>
+          <p class="tpl-head-sub">Xem thử trực tiếp các mẫu Landing Page, Dashboard, Portfolio và phong cách thiết kế. Ưng mẫu nào cứ bấm <strong>Đặt mẫu này</strong> để mình dựng theo thương hiệu của bạn.</p>
+        </div>
+      </div>
+      <div id="tplFilters" class="tpl-filters" role="group" aria-label="Lọc mẫu web"></div>
+      <div id="tplGrid" class="tpl-grid"></div>
     </section>
 
     <!-- Direct Contact Hub -->
@@ -1298,6 +1361,190 @@
     applyTheme(safeGetStorage('brays_theme') === 'light');
     renderFilters();
     setCat('all');
+
+    // Curated web templates & visual styles (sourced via qiaomu-ui-learn plugin)
+    const TPL_CATS = [
+      { id: 'all', label: 'Tất cả mẫu', icon: 'ri-layout-grid-line' },
+      { id: 'landing', label: 'Landing Page', icon: 'ri-window-line' },
+      { id: 'dashboard', label: 'Dashboard', icon: 'ri-dashboard-3-line' },
+      { id: 'portfolio', label: 'Portfolio', icon: 'ri-user-star-line' },
+      { id: 'style', label: 'Phong cách UI', icon: 'ri-palette-line' }
+    ];
+
+    const TEMPLATES = [
+      // Landing Pages
+      {
+        cat: 'landing', catLabel: 'Landing Page', title: 'Midnight Studio',
+        desc: 'Tông tối hiện đại, hợp giới thiệu studio, agency hoặc sản phẩm công nghệ.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/posters2/midnight-studio/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/templates/midnight-studio/index.html'
+      },
+      {
+        cat: 'landing', catLabel: 'Landing Page', title: 'POPH',
+        desc: 'Bố cục trẻ trung, nhấn mạnh hình ảnh sản phẩm và nút kêu gọi hành động.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/posters2/poph/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/templates/poph/index.html'
+      },
+      {
+        cat: 'landing', catLabel: 'Landing Page', title: 'Lucid',
+        desc: 'Thiết kế sạch sẽ, rõ ràng cho trang giới thiệu app, SaaS hoặc dịch vụ.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/posters2/lucid/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/templates/lucid/index.html'
+      },
+      {
+        cat: 'landing', catLabel: 'Landing Page', title: 'Nightfall',
+        desc: 'Phong cách tối giản chiều sâu cao, hợp ra mắt sản phẩm số hoặc landing bán hàng.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/posters2/nightfall/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/templates/nightfall/index.html'
+      },
+      {
+        cat: 'landing', catLabel: 'Landing Page', title: 'Cosmobooks',
+        desc: 'Trình bày nội dung dạng ấn phẩm sáng tạo, hợp khóa học, ebook, cộng đồng.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/posters2/cosmobooks/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/templates/cosmobooks/index.html'
+      },
+      {
+        cat: 'landing', catLabel: 'Landing Page', title: 'Cumulus',
+        desc: 'Gọn nhẹ, tinh tế, tối ưu chuyển đổi cho nền tảng cloud & công cụ AI.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/posters2/cumulus/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/templates/cumulus/index.html'
+      },
+      // Dashboards
+      {
+        cat: 'dashboard', catLabel: 'Dashboard', title: 'Maple Ridge House',
+        desc: 'Bảng điều khiển quản lý dữ liệu & đặt lịch trực quan, dễ dùng trên cả mobile.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/screens/dashboards/web2/17/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/app-pages/dashboards/web/17/index.html'
+      },
+      {
+        cat: 'dashboard', catLabel: 'Dashboard', title: 'Approva',
+        desc: 'Giao diện duyệt đơn, theo dõi quy trình và trạng thái công việc theo thời gian thực.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/screens/dashboards/web2/18/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/app-pages/dashboards/web/18/index.html'
+      },
+      {
+        cat: 'dashboard', catLabel: 'Dashboard', title: 'Ridgeline',
+        desc: 'Dashboard báo cáo doanh thu, KPI và quản trị cửa hàng gọn gàng.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/screens/dashboards/web2/1/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/app-pages/dashboards/web/1/index.html'
+      },
+      {
+        cat: 'dashboard', catLabel: 'Dashboard', title: 'Northbeam',
+        desc: 'Giao diện phân tích số liệu nâng cao cho team vận hành và bán hàng online.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/screens/dashboards/web2/19/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/app-pages/dashboards/web/19/index.html'
+      },
+      // Portfolio
+      {
+        cat: 'portfolio', catLabel: 'Portfolio', title: 'Arden Bureau',
+        desc: 'Portfolio cá nhân/studio chỉnh chu, tập trung typography và case study.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/screens/portfolio-website/web2/1/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/app-pages/portfolio-website/web/1/index.html'
+      },
+      {
+        cat: 'portfolio', catLabel: 'Portfolio', title: 'Fallow Works',
+        desc: 'Trang hồ sơ dự án thoáng đãng, hợp designer, freelancer và đội làm web.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/screens/portfolio-website/web2/2/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/app-pages/portfolio-website/web/2/index.html'
+      },
+      {
+        cat: 'portfolio', catLabel: 'Portfolio', title: 'Kestrel Assembly',
+        desc: 'Bố cục editorial sắc nét, tôn bật sản phẩm và hình ảnh thương hiệu.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/screens/portfolio-website/web2/3/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/app-pages/portfolio-website/web/3/index.html'
+      },
+      {
+        cat: 'portfolio', catLabel: 'Portfolio', title: 'Quietform',
+        desc: 'Tối giản, sang trọng, hợp thương hiệu cá nhân hoặc dịch vụ cao cấp.',
+        thumb: 'https://kombai-assets.b-cdn.net/examples/thumbnails/screens/portfolio-website/web2/5/thumbnail.webp',
+        preview: 'https://agent.kombai.com/kombai-inspiration-library/app-pages/portfolio-website/web/5/index.html'
+      },
+      // Visual Style Presets (pure-CSS mini previews)
+      {
+        cat: 'style', catLabel: 'Phong cách UI', title: 'Liquid Glass',
+        desc: 'Thanh điều khiển kính lỏng trong suốt, bo tròn kiểu Apple, mượt và cao cấp.',
+        swatch: '<div class="swatch-stage sw-liquid"><div class="sw-bar"><span>Navigation</span><b></b></div></div>'
+      },
+      {
+        cat: 'style', catLabel: 'Phong cách UI', title: 'Glassmorphism',
+        desc: 'Thẻ kính mờ nổi trên nền màu chuyển sắc, viền mảnh bắt sáng hiện đại.',
+        swatch: '<div class="swatch-stage sw-glass"><div class="sw-pane"><div><div class="sw-line"></div><div class="sw-line sm"></div></div><span class="sw-pill">UI Glass</span></div></div>'
+      },
+      {
+        cat: 'style', catLabel: 'Phong cách UI', title: 'Swiss Style',
+        desc: 'Lưới 12 cột chuẩn xác, chữ lớn tương phản cao, 1 điểm nhấn đỏ sắc sảo.',
+        swatch: '<div class="swatch-stage sw-swiss"><div class="sw-grid"><div class="sw-word">GRID<br>SYSTEM</div><div class="sw-dot"></div><div class="sw-meta">12-COL • SANS • 4.9:1</div></div></div>'
+      },
+      {
+        cat: 'style', catLabel: 'Phong cách UI', title: 'Neobrutalism',
+        desc: 'Viền đen dày, bóng cứng offset, màu khối rực rỡ cực hợp landing trẻ trung.',
+        swatch: '<div class="swatch-stage sw-neo"><div class="sw-box">BOLD CTA<br><span class="sw-chip">NEW DROP</span></div></div>'
+      },
+      {
+        cat: 'style', catLabel: 'Phong cách UI', title: 'Bauhaus',
+        desc: 'Hình học nguyên bản đỏ – vàng – xanh dương, phá cách và cực kỳ nhận diện.',
+        swatch: '<div class="swatch-stage sw-bauhaus"><div class="sw-art"><div class="bh-c"></div><div class="bh-t"></div><div class="bh-s"></div><div class="bh-l"></div></div></div>'
+      },
+      {
+        cat: 'style', catLabel: 'Phong cách UI', title: 'Minimalism',
+        desc: 'Khoảng thở rộng rãi, giảm nhiễu tối đa, tập trung trọn vẹn vào nội dung chính.',
+        swatch: '<div class="swatch-stage sw-minimal"><div class="sw-min"><strong>Less, better.</strong><span>Typography-first layout</span></div></div>'
+      }
+    ];
+
+    let activeTplCat = 'all';
+    const tplFiltersEl = document.getElementById('tplFilters');
+    const tplGridEl = document.getElementById('tplGrid');
+    const tplCountEl = document.getElementById('tplCount');
+
+    function renderTplFilters() {
+      if (!tplFiltersEl) return;
+      tplFiltersEl.innerHTML = TPL_CATS.map(c => {
+        const cnt = TEMPLATES.filter(t => c.id === 'all' || t.cat === c.id).length;
+        return `<button type="button" class="filter-btn${activeTplCat === c.id ? ' active' : ''}" data-tpl="${c.id}" aria-pressed="${activeTplCat === c.id}">
+          <i class="${c.icon}" aria-hidden="true"></i><span>${escapeHtml(c.label)}</span> <small style="opacity:.7">(${cnt})</small>
+        </button>`;
+      }).join('');
+      tplFiltersEl.onclick = e => {
+        const btn = e.target.closest('button[data-tpl]');
+        if (!btn) return;
+        activeTplCat = btn.dataset.tpl;
+        renderTplFilters();
+        renderTemplates();
+      };
+    }
+
+    function renderTemplates() {
+      if (!tplGridEl) return;
+      const list = TEMPLATES.filter(t => activeTplCat === 'all' || t.cat === activeTplCat);
+      if (tplCountEl) tplCountEl.textContent = list.length;
+      tplGridEl.innerHTML = list.map(t => {
+        const zaloMsg = `https://zalo.me/0976976627?text=${encodeURIComponent(`Chào Brays, mình muốn đặt làm web theo mẫu ${t.title} (${t.catLabel})`)}`;
+        const media = t.thumb
+          ? `<img src="${escapeHtml(safeUrl(t.thumb))}" alt="Mẫu web ${escapeHtml(t.title)}" loading="lazy" />`
+          : t.swatch;
+        const previewBtn = t.preview
+          ? `<a class="card-btn" href="${escapeHtml(safeUrl(t.preview))}" target="_blank" rel="noopener noreferrer"><i class="ri-eye-line"></i> Xem thử</a>`
+          : `<span class="badge" style="color:var(--accent);">Style Preset</span>`;
+        return `<article class="tpl-card liquid-glass">
+          <div class="tpl-thumb">
+            ${media}
+            <span class="tpl-tag">${escapeHtml(t.catLabel)}</span>
+          </div>
+          <div class="tpl-body">
+            <h3 class="tpl-title">${escapeHtml(t.title)}</h3>
+            <p class="tpl-desc">${escapeHtml(t.desc)}</p>
+            <div class="tpl-actions">
+              ${previewBtn}
+              <a class="card-btn primary" href="${escapeHtml(safeUrl(zaloMsg))}" target="_blank" rel="noopener noreferrer">Đặt mẫu này <i class="ri-arrow-right-up-line"></i></a>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    renderTplFilters();
+    renderTemplates();
     updateNav();
     window.addEventListener('scroll', updateNav, { passive: true });
     tickClock();
