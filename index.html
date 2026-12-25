@@ -68,6 +68,7 @@
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://kombai-assets.b-cdn.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
 
@@ -106,8 +107,10 @@
     .wrap { width: min(1180px, 88%); margin-inline: auto; }
     .topbar {
       position: sticky; top: 0; z-index: 20;
-      background: color-mix(in srgb, var(--bg) 94%, transparent);
-      backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-glass);
+      background: color-mix(in srgb, var(--bg) 97%, transparent);
+      border-bottom: 1px solid var(--border-glass);
+      transform: translateZ(0);
+      contain: layout style;
     }
     .bar-inner, .brand, nav, .tools, .tools button, .profile, .actions, .quick, .quick a,
     .btn-primary, .btn-glass, .section-head, h2, .search, #filterPills, .filter-btn,
@@ -175,7 +178,11 @@
     .filter-btn i { font-size: 17px; }
     .filter-btn.active { color: #051927; background: var(--fill); font-weight: 700; border-color: var(--fill); }
     #ecoGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .eco-card { border-radius: 17px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s; }
+    .eco-card {
+      border-radius: 17px; overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color .16s ease;
+      content-visibility: auto; contain-intrinsic-size: auto 390px;
+    }
     .card-body { padding: 21px; display: flex; flex-direction: column; flex: 1; }
     .eco-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
     .eco-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; font-size: 23px; border-radius: 12px; }
@@ -230,7 +237,6 @@
       inset: 0;
       z-index: 90;
       background: var(--modal-backdrop);
-      backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -342,9 +348,9 @@
     /* Real product imagery and type based covers */
     #top { background: #0a0f1e; }
     .hero-sites { position:absolute; top:0; bottom:0; left:48%; right:0; pointer-events:none; overflow:hidden;
-      background:radial-gradient(ellipse at 55% 46%, #193154 0%, transparent 67%); }
+      background:radial-gradient(ellipse at 55% 46%, #193154 0%, transparent 67%); contain: layout paint; }
     .hero-site { position:absolute; overflow:hidden; border:1px solid #7990be70; border-radius:12px;
-      box-shadow:0 24px 70px #020713ae; background:#0b1328; }
+      box-shadow:0 12px 28px #02071388; background:#0b1328; }
     .hero-site img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
     .hero-site-main { width:66%; height:66%; top:10%; left:12%; transform:rotate(-5deg); z-index:2; }
     .hero-site-shop { width:53%; height:48%; top:48%; left:42%; transform:rotate(8deg); z-index:3; }
@@ -367,17 +373,21 @@
     .cover-bot { --cover-accent:#90e4c8; background:linear-gradient(135deg,#1d494d,#101c2b 72%); }
     .cover-web { --cover-accent:#f8d588; background:linear-gradient(135deg,#4b3d37,#1c1a29 72%); }
 
+    #ecosystem, #templates, #contact { contain: layout style; }
     /* Web Templates & UI Styles Showcase */
     #templates { padding-block: 36px 56px; border-top: 1px solid var(--border-glass); }
     .tpl-head-sub { font-size: 14px; color: var(--ink-soft); margin-top: 6px; max-width: 58ch; }
     .tpl-filters { display: flex; gap: 9px; margin: 20px 0 24px; flex-wrap: wrap; }
     .tpl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .tpl-card { border-radius: 17px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
-    .tpl-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .tpl-card {
+      border-radius: 17px; overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color .16s ease, transform .16s ease;
+      content-visibility: auto; contain-intrinsic-size: auto 340px;
+    }
+    .tpl-card:hover { border-color: var(--accent); transform: translate3d(0, -2px, 0); }
     .tpl-thumb { aspect-ratio: 16 / 10; position: relative; overflow: hidden; background: #0e162a; border-bottom: 1px solid var(--border-glass); }
-    .tpl-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; transition: transform .35s ease; }
-    .tpl-card:hover .tpl-thumb img { transform: scale(1.03); }
-    .tpl-tag { position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px; background: #061021dd; color: #e8f1ff; border: 1px solid #ffffff24; backdrop-filter: blur(8px); }
+    .tpl-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; }
+    .tpl-tag { position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px; background: #061021ee; color: #e8f1ff; border: 1px solid #ffffff26; }
     .tpl-body { padding: 17px 19px 19px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
     .tpl-title { font: 700 17px/1.35 'Plus Jakarta Sans', sans-serif; letter-spacing: -.02em; }
     .tpl-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
@@ -389,10 +399,10 @@
     /* Pure-CSS style swatches from qiaomu-ui-learn */
     .swatch-stage { width: 100%; height: 100%; display: grid; place-items: center; padding: 16px; position: relative; overflow: hidden; }
     .sw-liquid { background: radial-gradient(circle at 20% 20%, #38bdf8, transparent 55%), radial-gradient(circle at 80% 80%, #a855f7, transparent 55%), #0c1228; }
-    .sw-liquid .sw-bar { width: 84%; padding: 12px 14px; border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.34); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 12px 30px rgba(0,0,0,0.3); display: flex; justify-content: space-between; align-items: center; color: #fff; font: 600 12px/1 sans-serif; }
-    .sw-liquid .sw-bar b { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.28); display: inline-block; }
+    .sw-liquid .sw-bar { width: 84%; padding: 12px 14px; border-radius: 999px; background: linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.10)); border: 1px solid rgba(255,255,255,0.38); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 8px 18px rgba(0,0,0,0.24); display: flex; justify-content: space-between; align-items: center; color: #fff; font: 600 12px/1 sans-serif; }
+    .sw-liquid .sw-bar b { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.32); display: inline-block; }
     .sw-glass { background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 50%, #ec4899 100%); }
-    .sw-glass .sw-pane { width: 78%; height: 72%; border-radius: 14px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); backdrop-filter: blur(14px); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 18px 36px rgba(10,12,40,0.28); color: #fff; }
+    .sw-glass .sw-pane { width: 78%; height: 72%; border-radius: 14px; background: linear-gradient(145deg, rgba(255,255,255,0.26), rgba(255,255,255,0.12)); border: 1px solid rgba(255,255,255,0.40); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 22px rgba(10,12,40,0.22); color: #fff; }
     .sw-glass .sw-line { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.55); width: 65%; }
     .sw-glass .sw-line.sm { width: 40%; opacity: .7; height: 6px; margin-top: 6px; }
     .sw-glass .sw-pill { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.25); font: 700 10px/1 sans-serif; }
@@ -453,9 +463,9 @@
   <main>
     <section id="top">
       <div class="hero-sites" aria-hidden="true">
-        <div class="hero-site hero-site-main"><img src="./art/sites/portfolio-3d.webp" alt=""></div>
-        <div class="hero-site hero-site-shop"><img src="./art/sites/shopbybrays.webp" alt=""></div>
-        <div class="hero-site hero-site-tsa"><img src="./art/sites/tsa-studio.webp" alt=""></div>
+        <div class="hero-site hero-site-main"><img src="./art/sites/portfolio-3d.webp" alt="" decoding="async" fetchpriority="high"></div>
+        <div class="hero-site hero-site-shop"><img src="./art/sites/shopbybrays.webp" alt="" decoding="async"></div>
+        <div class="hero-site hero-site-tsa"><img src="./art/sites/tsa-studio.webp" alt="" decoding="async"></div>
       </div>
       <div class="wrap intro">
         <div class="profile">
@@ -1203,7 +1213,7 @@
         const download = /\.(zip|py)$/.test(url) ? 'download' : '';
         return `<article class="eco-card liquid-glass">
           <div class="project-cover ${cover ? 'has-shot' : 'no-shot'}">
-            ${cover ? `<img src="./art/sites/${cover}.webp" alt="Giao diện ${escapeHtml(item.title)}" loading="lazy" width="1200" height="700"><span class="cover-kind">Xem giao diện</span>` :
+            ${cover ? `<img src="./art/sites/${cover}.webp" alt="Giao diện ${escapeHtml(item.title)}" loading="lazy" decoding="async" width="1200" height="700"><span class="cover-kind">Xem giao diện</span>` :
               `<div class="cover-type cover-${escapeHtml(item.cat)}">
                 <i class="${escapeHtml(item.icon)}" aria-hidden="true"></i>
                 <span>${escapeHtml(art?.title ?? item.title)}</span>
@@ -1320,14 +1330,25 @@
     }
 
     const navLinks = document.querySelectorAll('nav a');
-    function updateNav() {
-      const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      const current = atBottom ? '#contact' : [...navLinks].reverse().find(link =>
-        document.querySelector(link.hash).getBoundingClientRect().top <= 110)?.hash || '#top';
+    function setActiveNav(hash) {
       for (const link of navLinks) {
-        if (link.hash === current) link.setAttribute('aria-current', 'location');
+        if (link.hash === hash) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
+    }
+    const navSections = [...navLinks].map(link => document.querySelector(link.hash)).filter(Boolean);
+    function initNavObserver() {
+      if (!('IntersectionObserver' in window) || !navSections.length) return;
+      const visible = new Set();
+      const io = new IntersectionObserver(entries => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target.id);
+          else visible.delete(e.target.id);
+        }
+        const match = [...navLinks].reverse().find(link => visible.has(link.hash.slice(1)));
+        if (match) setActiveNav(match.hash);
+      }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+      for (const sec of navSections) io.observe(sec);
     }
     const clock = document.getElementById('clockText');
     function tickClock() {
@@ -1521,7 +1542,7 @@
       tplGridEl.innerHTML = list.map(t => {
         const zaloMsg = `https://zalo.me/0976976627?text=${encodeURIComponent(`Chào Brays, mình muốn đặt làm web theo mẫu ${t.title} (${t.catLabel})`)}`;
         const media = t.thumb
-          ? `<img src="${escapeHtml(safeUrl(t.thumb))}" alt="Mẫu web ${escapeHtml(t.title)}" loading="lazy" />`
+          ? `<img src="${escapeHtml(safeUrl(t.thumb))}" alt="Mẫu web ${escapeHtml(t.title)}" loading="lazy" decoding="async" width="640" height="400" />`
           : t.swatch;
         const previewBtn = t.preview
           ? `<a class="card-btn" href="${escapeHtml(safeUrl(t.preview))}" target="_blank" rel="noopener noreferrer"><i class="ri-eye-line"></i> Xem thử</a>`
@@ -1545,8 +1566,8 @@
 
     renderTplFilters();
     renderTemplates();
-    updateNav();
-    window.addEventListener('scroll', updateNav, { passive: true });
+    setActiveNav('#top');
+    initNavObserver();
     tickClock();
     setInterval(tickClock, 1000);
   </script>
