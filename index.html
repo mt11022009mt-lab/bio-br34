@@ -1088,6 +1088,24 @@
         ctaUrl: 'https://github.com/mt11022009mt-lab'
       },
       {
+        id: 'locketgold-brays',
+        cat: 'web',
+        catLabel: 'Dịch vụ iOS & Android',
+        title: 'Locket Gold by Brays',
+        badge: 'Live Web',
+        badgeType: 'live',
+        icon: 'ri-vip-crown-2-line',
+        iconStyle: 'background: rgba(250,204,21,0.16); color: #facc15;',
+        summary: 'Nâng cấp Locket Gold chính chủ cho iOS & Android: Viền vàng VIP, Video 60s, 38 khung viền, Ảnh 4K & AI Filters vô hạn — tặng kèm YouTube Premium, Spotify & SoundCloud Go+ trên gói DNS.',
+        bullets: [
+          'Hỗ trợ cả iOS (gói DNS) và Android, hướng dẫn cài trực quan',
+          'Chuyển khoản VietQR Techcombank, cap bill gửi Zalo duyệt siêu tốc',
+          'Giao diện Noel Edition 2026 ưu đãi -15% trọn bộ 4 App Premium'
+        ],
+        ctaText: 'Mở web ngay',
+        ctaUrl: 'https://locketgold-brays.castaway-web.workers.dev/'
+      },
+      {
         id: 'desktop-labs',
         cat: 'web',
         catLabel: 'Creative Tech & Labs',
@@ -1112,12 +1130,14 @@
       'khung-long-chay':'khung-long-chay', 'tsa-studio':'tsa-studio',
       'portfolio-3d':'portfolio-3d', 'noel-gift':'noel-gift',
       'truong-hoc-nua-dem':'truong-hoc-nua-dem', 'castaway-sim':'castaway-sim',
-      'ai-by-brays':'ai-by-brays', 'rok-farm-manager':'rok-farm-manager'
+      'ai-by-brays':'ai-by-brays', 'rok-farm-manager':'rok-farm-manager',
+      'locketgold-brays':'locketgold-brays.jpg'
     };
     const featured = new Map([
-      ['truong-hoc-nua-dem', { position: '0%', title: 'Trường Học Nửa Đêm', description: 'Trốn trong ngôi trường Việt Nam thập niên 90, nín thở và tìm cách sống sót đến 6 giờ sáng.' }],
-      ['cuocnhanh', { position: '33%', title: 'Cuốc Nhanh', description: 'Tự đọc cuốc Zalo, lọc đúng tuyến & loại xe, auto bổ cuốc siêu nhanh kèm sổ tay hướng dẫn chi tiết.' }],
-      ['ai-by-brays', { position: '50%', title: 'AI by Brays', description: 'Dùng OpenAI, Gemini và Claude trong một ứng dụng desktop. Kết nối với Cursor, VS Code hoặc n8n.' }],
+      ['locketgold-brays', { position: '0%', title: 'Locket Gold by Brays', description: 'Nâng cấp Locket Gold chính chủ iOS & Android: Viền vàng VIP, Video 60s, 38 khung viền, tặng kèm YouTube, Spotify & SoundCloud.' }],
+      ['truong-hoc-nua-dem', { position: '20%', title: 'Trường Học Nửa Đêm', description: 'Trốn trong ngôi trường Việt Nam thập niên 90, nín thở và tìm cách sống sót đến 6 giờ sáng.' }],
+      ['cuocnhanh', { position: '40%', title: 'Cuốc Nhanh', description: 'Tự đọc cuốc Zalo, lọc đúng tuyến & loại xe, auto bổ cuốc siêu nhanh kèm sổ tay hướng dẫn chi tiết.' }],
+      ['ai-by-brays', { position: '65%', title: 'AI by Brays', description: 'Dùng OpenAI, Gemini và Claude trong một ứng dụng desktop. Kết nối với Cursor, VS Code hoặc n8n.' }],
       ['castaway-sim', { position: '100%', title: 'Castaway Sim', description: 'Sinh tồn trên đảo hoang. Tự nhóm lửa, lọc nước và chế tạo dụng cụ ngay trong trình duyệt.' }]
     ]);
     const orderedProjects = [
@@ -1213,7 +1233,7 @@
         const download = /\.(zip|py)$/.test(url) ? 'download' : '';
         return `<article class="eco-card liquid-glass">
           <div class="project-cover ${cover ? 'has-shot' : 'no-shot'}">
-            ${cover ? `<img src="./art/sites/${cover}.webp" alt="Giao diện ${escapeHtml(item.title)}" loading="lazy" decoding="async" width="1200" height="700"><span class="cover-kind">Xem giao diện</span>` :
+            ${cover ? `<img src="./art/sites/${/\.(webp|jpg|jpeg|png)$/i.test(cover) ? cover : cover + '.webp'}" alt="Giao diện ${escapeHtml(item.title)}" loading="lazy" decoding="async" width="1200" height="700"><span class="cover-kind">Xem giao diện</span>` :
               `<div class="cover-type cover-${escapeHtml(item.cat)}">
                 <i class="${escapeHtml(item.icon)}" aria-hidden="true"></i>
                 <span>${escapeHtml(art?.title ?? item.title)}</span>
